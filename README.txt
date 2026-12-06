@@ -1,10 +1,8 @@
 مشروع Android Studio — متقن الكلمات الإنجليزية (2,263 كلمة)
 
-=== الطريقة 1: بناء ملف APK أونلاين عبر GitHub (بدون أي برامج) ===
-1. أنشئ مستودعاً جديداً (New Repository) على حسابك في GitHub.
-2. فك ضغط هذا الملف، وارفع كل الملفات والمجلدات الموجودة بداخل VocabMasterAndroid (تأكد من وجود مجلد .github المخفي معها) إلى المستودع.
-3. ادخل على تبويب Actions في صفحتك على GitHub، ستجد عملية البناء "Build Android APK" بدأت تلقائياً (أو اضغط Run workflow).
-4. بعد دقيقتين ستظهر علامة صح خضراء؛ ادخل عليها وانزل للأسفل عند Artifacts واضغط على VocabMaster-APK لتحميل ملف app-debug.apk وتثبيته على موبايلك.
-
-=== الطريقة 2: عبر Android Studio على الكمبيوتر ===
-افتح مجلد VocabMasterAndroid في Android Studio ثم اختر Build -> Build APK(s).
+طريقة استخراج ملف APK:
+1. فك ضغط هذا الملف (VocabMasterAndroid.zip).
+2. افتح برنامج Android Studio واختر Open ثم اختر مجلد VocabMasterAndroid.
+3. انتظر اكتمال مزامنة Gradle، ثم من القائمة العلوية اختر:
+   Build -> Build Bundle(s) / APK(s) -> Build APK(s)
+4. بعد انتهاء البناء، ستجد ملف app-debug.apk جاهزاً للتثبيت على أي هاتف أندرويد (يعمل بدون إنترنت وبنطق صوتي مدمج).

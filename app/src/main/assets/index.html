@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f5132">
+<meta name="mobile-web-app-capable" content="yes">
+<title>قاموس واختبار الكلمات الإنجليزية — 2,263 كلمة</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --primary: #0d6e4e;
+    --primary-dark: #084c36;
+    --primary-light: #e6f4ef;
+    --accent: #f59e0b;
+    --danger: #dc2626;
+    --danger-light: #fee2e2;
+    --success: #16a34a;
+    --success-light: #dcfce7;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg); color: var(--text);
+    min-height: 100vh;
+  }
+  .app-shell {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 76px;
+  }
+  .topbar {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .topbar-title { display: flex; flex-direction: column; gap: 2px; }
+  .topbar-title h1 { margin: 0; font-size: 17px; font-weight: 700; }
+  .topbar-title span { font-size: 12px; opacity: 0.88; }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+  .icon-btn {
+    background: rgba(255,255,255,0.16);
+    border: none;
+    color: #fff;
+    width: 38px; height: 38px;
+    border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+
+  .main-content { padding: 14px; flex: 1; }
+  .view { display: none; }
+  .view.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .card-title { margin: 0 0 10px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-num { font-size: 20px; font-weight: 800; color: var(--primary); }
+  .stat-num.warn { color: var(--danger); }
+  .stat-num.gold { color: #d97706; }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .progress-wrap {
+    background: var(--border);
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #10b981);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s, opacity 0.15s;
+    font-family: inherit;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+  .btn-secondary { background: var(--primary-light); color: var(--primary-dark); }
+  .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+  .btn-danger { background: var(--danger-light); color: var(--danger); }
+  .btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .mode-card {
+    background: var(--surface-2);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .mode-card.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .mode-card .m-icon { font-size: 22px; margin-bottom: 4px; }
+  .mode-card .m-title { font-size: 13px; font-weight: 700; }
+  .mode-card .m-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  select, input[type="text"], input[type="search"] {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+  }
+  select:focus, input:focus { border-color: var(--primary); }
+
+  .quiz-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; font-size: 13px; color: var(--muted); font-weight: 600;
+  }
+  .question-box {
+    text-align: center;
+    padding: 20px 12px;
+    background: var(--surface-2);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .q-badge {
+    display: inline-block;
+    font-size: 11px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .q-word {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 6px 0;
+    word-break: break-word;
+  }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  .speak-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--primary); color: #fff;
+    border: none; border-radius: 999px;
+    padding: 7px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; margin-top: 6px; font-family: inherit;
+  }
+  .speak-pill:active { transform: scale(0.95); }
+
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    width: 100%;
+    text-align: center;
+    padding: 14px 12px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+  .opt-btn.correct { background: var(--success-light); border-color: var(--success); color: #14532d; }
+  .opt-btn.wrong { background: var(--danger-light); border-color: var(--danger); color: #7f1d1d; }
+
+  .feedback-banner {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+  }
+  .feedback-banner.show { display: block; }
+  .feedback-banner.ok { background: var(--success-light); color: #14532d; }
+  .feedback-banner.bad { background: var(--danger-light); color: #7f1d1d; }
+
+  /* Flashcard */
+  .flashcard {
+    background: linear-gradient(145deg, #ffffff, #f8fafc);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    user-select: none;
+  }
+  .flashcard.flipped {
+    background: linear-gradient(145deg, #ecfdf5, #ffffff);
+    border-color: var(--primary);
+  }
+  .fc-hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* Dictionary */
+  .dict-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .word-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .word-row:last-child { border-bottom: none; }
+  .w-en { font-weight: 700; font-size: 15px; color: var(--text); }
+  .w-ar { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .w-num { font-size: 11px; color: var(--muted); min-width: 34px; }
+  .status-dot {
+    font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700; white-space: nowrap;
+  }
+  .st-new { background: #f1f5f9; color: #475569; }
+  .st-mastered { background: var(--success-light); color: #166534; }
+  .st-weak { background: var(--danger-light); color: #991b1b; }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 4px 8px;
+    z-index: 30;
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-item {
+    background: none; border: none;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    color: var(--muted);
+    font-size: 11px; font-weight: 600;
+    cursor: pointer; padding: 4px 0;
+    font-family: inherit;
+  }
+  .nav-item.active { color: var(--primary); }
+  .nav-item svg { width: 22px; height: 22px; }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border-radius: 18px;
+    max-width: 420px; width: 100%; padding: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    max-height: 85vh; overflow-y: auto;
+  }
+  .toast {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff;
+    padding: 10px 16px; border-radius: 12px;
+    font-size: 13px; font-weight: 600;
+    z-index: 60; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+  .toast.show { display: block; }
+  .unit-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    padding: 6px 10px; border-radius: 10px; font-size: 12px; font-weight: 600;
+    background: var(--surface-2); border: 1px solid var(--border); cursor: pointer;
+  }
+  .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-title">
+      <h1>متقن الكلمات الإنجليزية</h1>
+      <span id="topSubtitle">2,263 كلمة شائعة — 20 وحدة</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="btnInstallHelp" title="تشغيل كتطبيق على أندرويد" aria-label="تثبيت على أندرويد">📱</button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statMastered">0</div>
+          <div class="stat-lbl">كلمة متقنة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num warn" id="statWeak">0</div>
+          <div class="stat-lbl">تحتاج مراجعة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num gold" id="statXP">0</div>
+          <div class="stat-lbl">نقاط XP</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>تقدمك الكلي</span>
+          <span id="progressPct" style="color:var(--primary);font-size:13px;">0%</span>
+        </div>
+        <div class="progress-wrap"><div class="progress-fill" id="totalProgressBar"></div></div>
+        <div style="font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+          <span id="dailyGoalText">هدف اليوم: 0 / 20 كلمة</span>
+          <span>الإجمالي: 2,263 كلمة</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>ابدأ اختبار سريع</span></div>
+        <div style="margin-bottom:10px;">
+          <label for="homeUnitSelect" style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">اختر نطاق الكلمات:</label>
+          <select id="homeUnitSelect"></select>
+        </div>
+        <div class="mode-grid" id="homeModeGrid">
+          <div class="mode-card selected" data-mode="en2ar">
+            <div class="m-icon">🇬🇧 ← 🇪🇬</div>
+            <div class="m-title">إنجليزي → عربي</div>
+            <div class="m-sub">اختر المعنى الصحيح</div>
+          </div>
+          <div class="mode-card" data-mode="ar2en">
+            <div class="m-icon">🇪🇬 ← 🇬🇧</div>
+            <div class="m-title">عربي → إنجليزي</div>
+            <div class="m-sub">اختر الكلمة الإنجليزية</div>
+          </div>
+          <div class="mode-card" data-mode="spell">
+            <div class="m-icon">⌨️</div>
+            <div class="m-title">اختبار الإملاء</div>
+            <div class="m-sub">اكتب الكلمة بنفسك</div>
+          </div>
+          <div class="mode-card" data-mode="listen">
+            <div class="m-icon">🔊</div>
+            <div class="m-title">اختبار الاستماع</div>
+            <div class="m-sub">اسمع واختر المعنى</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:12px;">
+          <select id="quizCountSelect">
+            <option value="10">10 أسئلة</option>
+            <option value="20" selected>20 سؤالاً</option>
+            <option value="30">30 سؤالاً</option>
+          </select>
+          <button type="button" class="btn btn-secondary" id="btnStartWeakQuiz" style="white-space:nowrap;">مراجعة الأخطاء</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnStartQuiz">ابدأ الاختبار الآن</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>اختيار سريع للوحدات (20 بوستر)</span>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">اضغط على أي وحدة لفتحها في الفلاش كارد والمذاكرة:</div>
+        <div class="unit-chips" id="quickUnits"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="view">
+      <div id="quizSetupNotice" class="card" style="display:none;text-align:center;">
+        <p style="margin:0 0 12px;font-size:14px;">لا يوجد اختبار نشط حالياً. ابدأ اختباراً جديداً من الشاشة الرئيسية.</p>
+        <button type="button" class="btn btn-primary" id="btnGoHomeFromQuiz">العودة للرئيسية</button>
+      </div>
+
+      <div id="quizActiveBox">
+        <div class="quiz-header">
+          <span id="qCounter">سؤال 1 / 20</span>
+          <span id="qScore">النتيجة: 0</span>
+        </div>
+        <div class="progress-wrap" style="margin-bottom:12px;"><div class="progress-fill" id="qProgressBar"></div></div>
+
+        <div class="card">
+          <div class="question-box">
+            <div class="q-badge" id="qUnitBadge">الوحدة 1</div>
+            <div class="q-word" id="qPrompt">word</div>
+            <div id="qSubHint" style="font-size:12px;color:var(--muted);margin-top:4px;"></div>
+            <button type="button" class="speak-pill" id="btnSpeakQuestion">🔊 نطق الكلمة</button>
+          </div>
+
+          <div class="options-list" id="qOptions"></div>
+
+          <div id="qSpellArea" style="display:none;">
+            <input type="text" id="spellInput" class="ltr" placeholder="اكتب الكلمة بالإنجليزية هنا..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button type="button" class="btn btn-primary" id="btnCheckSpell">تحقق من الإجابة</button>
+              <button type="button" class="btn btn-outline" id="btnHintSpell">تلميح</button>
+            </div>
+          </div>
+
+          <div class="feedback-banner" id="qFeedback"></div>
+          <button type="button" class="btn btn-primary" id="btnNextQuestion" style="margin-top:12px;display:none;">السؤال التالي ←</button>
+        </div>
+      </div>
+
+      <div id="quizResultBox" class="card" style="display:none;text-align:center;">
+        <div style="font-size:40px;margin-bottom:6px;" id="resEmoji">🎉</div>
+        <h2 style="margin:0 0 6px;font-size:20px;" id="resTitle">أحسنت!</h2>
+        <p style="margin:0 0 14px;color:var(--muted);font-size:14px;" id="resSummary"></p>
+        <div id="resMistakesList" style="text-align:right;margin-bottom:14px;"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="btn btn-primary" id="btnRetryMistakes" style="display:none;">اختبرني في أخطاء هذه الجلسة</button>
+          <button type="button" class="btn btn-secondary" id="btnNewQuizSame">اختبار جديد بنفس الإعدادات</button>
+          <button type="button" class="btn btn-outline" id="btnBackHomeRes">العودة للرئيسية</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-cards" class="view">
+      <div class="card" style="padding:12px;">
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="fcUnitSelect"></select>
+          <select id="fcFilterSelect" style="max-width:130px;">
+            <option value="all">الكل</option>
+            <option value="unmastered">غير متقنة</option>
+            <option value="weak">الصعبة فقط</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quiz-header">
+        <span id="fcCounter">بطاقة 1 / 114</span>
+        <span id="fcStatusTag" class="status-dot st-new">جديدة</span>
+      </div>
+
+      <div class="flashcard" id="flashcardBox">
+        <div class="q-badge" id="fcUnitTag">وحدة 1 • رقم #1</div>
+        <div class="q-word ltr" id="fcFront" style="font-size:32px;">the</div>
+        <div id="fcBack" style="display:none;font-size:22px;font-weight:700;color:var(--primary-dark);margin-top:8px;">الـ</div>
+        <button type="button" class="speak-pill" id="btnSpeakCard">🔊 استمع للنطق</button>
+        <div class="fc-hint" id="fcHintText">اضغط على البطاقة لإظهار المعنى</div>
+      </div>
+
+      <div class="fc-actions">
+        <button type="button" class="btn btn-danger" id="btnCardHard">🔁 محتاجة مراجعة</button>
+        <button type="button" class="btn btn-primary" id="btnCardKnown">✅ عرفتها</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="btnPrevCard" style="flex:1;">→ السابقة</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnShuffleCards" style="flex:1;">🔀 خلط البطاقات</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnNextCard" style="flex:1;">التالية ←</button>
+      </div>
+    </section>
+
+    <!-- DICTIONARY VIEW -->
+    <section id="view-dict" class="view">
+      <div class="card">
+        <input type="search" id="dictSearch" placeholder="ابحث بالإنجليزية أو العربية أو رقم الكلمة...">
+        <div class="dict-filters">
+          <select id="dictUnitSelect"></select>
+          <select id="dictStatusSelect">
+            <option value="all">كل الحالات</option>
+            <option value="mastered">المتقنة ✅</option>
+            <option value="weak">الصعبة 🔁</option>
+            <option value="new">جديدة</option>
+          </select>
+        </div>
+        <div style="font-size:12px;color:var(--muted);" id="dictCountInfo">عرض 50 من أصل 2,263 كلمة</div>
+      </div>
+
+      <div class="card" style="padding:4px 12px;" id="dictList"></div>
+      <button type="button" class="btn btn-outline" id="btnLoadMoreDict" style="width:100%;display:none;">عرض المزيد</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-item active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="quiz">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>اختبار</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="cards">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>فلاش كارد</span>
+    </button>
+    <button type="button" class="nav-item" data-tab="dict">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>القاموس</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Install / Android Guide Modal -->
+<div class="modal-backdrop" id="installModal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 10px;font-size:17px;">تشغيل التطبيق على الأندرويد 📱</h3>
+    <p style="font-size:13px;line-height:1.7;color:var(--text);margin:0 0 10px;">
+      هذا التطبيق مصمم ليعمل مباشرة على هاتفك الأندرويد <strong>بدون إنترنت</strong> وبكل بيانات الـ 2,263 كلمة:
+    </p>
+    <ol style="font-size:13px;line-height:1.7;padding-right:18px;margin:0 0 14px;">
+      <li>قم بتنزيل ملف الصفحة (<code>vocab_master_android.html</code>) على هاتفك الأندرويد.</li>
+      <li>افتحه بمتصفح <strong>Google Chrome</strong>.</li>
+      <li>من قائمة المتصفح (⋮) اختر <strong>الإضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong> ليظهر كأيقونة تطبيق مستقلة على موبايلك.</li>
+    </ol>
+    <div style="display:flex;gap:8px;justify-content:space-between;">
+      <button type="button" class="btn btn-danger btn-sm" id="btnResetProgress">إعادة ضبط التقدم</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnCloseModal" style="width:auto;padding:8px 18px;">حسناً</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toastMsg"></div>
+
+<script>
+const VOCAB_RAW = [[1,"the","الـ",1],[2,"of","من / عن",1],[3,"and","و",1],[4,"to","إلى / لـ",1],[5,"a","أداة نكرة",1],[6,"in","في",1],[7,"is","يكون",1],[8,"you","أنت / أنتم",1],[9,"are","يكونون / تكون",1],[10,"for","لـ / من أجل",1],[11,"that","ذلك / التي",1],[12,"or","أو",1],[13,"it","هو / هي (لغير العاقل)",1],[14,"as","مثل / كـ",1],[15,"be","يكون",1],[16,"on","على",1],[17,"your","لك / خاصتك",1],[18,"with","مع",1],[19,"can","يستطيع",1],[20,"have","يمتلك / لديه",1],[21,"this","هذا / هذه",1],[22,"an","أداة نكرة",1],[23,"by","بواسطة",1],[24,"not","ليس / لا",1],[25,"but","لكن",1],[26,"at","عند / في",1],[27,"from","من",1],[28,"I","أنا",1],[29,"they","هم",1],[30,"more","أكثر",1],[31,"will","سوف / إرادة",1],[32,"if","إذا / لو",1],[33,"some","بعض",1],[34,"there","هناك",1],[35,"what","ماذا / ما",1],[36,"about","عن / حول",1],[37,"which","أيّ / الذي",1],[38,"when","متى / عندما",1],[39,"one","واحد",1],[40,"their","لهم / خاصتهم",1],[41,"all","الكل / جميع",1],[42,"also","أيضاً",1],[43,"how","كيف",1],[44,"many","كثير (للعدد)",1],[45,"do","يفعل",1],[46,"has","يمتلك",1],[47,"most","معظم / أكثر",1],[48,"people","الناس",1],[49,"other","آخر",1],[50,"time","وقت / زمن",1],[51,"so","لذا / جداً",1],[52,"was","كان",1],[53,"we","نحن",1],[54,"these","هؤلاء",1],[55,"may","قد / ربما",1],[56,"like","مثل / يحب",1],[57,"use","يستخدم / استخدام",1],[58,"into","إلى داخل",1],[59,"than","من (للمقارنة)",1],[60,"up","فوق / لأعلى",1],[61,"out","خارج",1],[62,"who","مَن",1],[63,"them","هم (مفعول)",1],[64,"make","يصنع / يجعل",1],[65,"because","لأن",1],[66,"such","مثل هذا",1],[67,"through","عبر / خلال",1],[68,"get","يحصل على",1],[69,"work","عمل / يعمل",1],[70,"even","حتى",1],[71,"different","مختلف",1],[72,"its","له / لها (غير عاقل)",1],[73,"no","لا",1],[74,"our","لنا / خاصتنا",1],[75,"new","جديد",1],[76,"film","فيلم",1],[77,"just","فقط / للتو",1],[78,"only","فقط / وحيد",1],[79,"see","يرى",1],[80,"used","مستخدم / معتاد",1],[81,"good","جيد",1],[82,"water","ماء",1],[83,"been","كان (تصريف ثالث)",1],[84,"need","يحتاج / حاجة",1],[85,"should","ينبغي",1],[86,"very","جداً",1],[87,"any","أيّ",1],[88,"history","تاريخ",1],[89,"often","غالباً",1],[90,"way","طريق / أسلوب",1],[91,"well","جيداً / بئر",1],[92,"art","فن",1],[93,"know","يعرف",1],[94,"were","كانوا",1],[95,"then","ثم / حينئذ",1],[96,"my","لي / خاصتي",1],[97,"first","أول",1],[98,"would","سوف (ماضي will)",1],[99,"money","مال / نقود",1],[100,"each","كل واحد",1],[101,"over","فوق / انتهى",1],[102,"world","عالم",1],[103,"information","معلومات",1],[104,"map","خريطة",1],[105,"find","يجد",1],[106,"where","أين",1],[107,"much","كثير (للكمية)",1],[108,"take","يأخذ",1],[109,"two","اثنان",1],[110,"want","يريد",1],[111,"important","مهم",1],[112,"family","عائلة / أسرة",1],[113,"those","أولئك",1],[114,"example","مثال",1],[115,"while","بينما",2],[116,"he","هو",2],[117,"look","ينظر / مظهر",2],[118,"government","حكومة",2],[119,"before","قبل",2],[120,"help","يساعد / مساعدة",2],[121,"between","بين",2],[122,"go","يذهب",2],[123,"own","يمتلك / خاص به",2],[124,"however","مع ذلك",2],[125,"business","عمل / تجارة",2],[126,"us","نحن (مفعول)",2],[127,"great","عظيم / رائع",2],[128,"his","له / خاصته",2],[129,"being","كائن / وجود",2],[130,"another","آخر",2],[131,"health","صحة",2],[132,"same","نفس الشيء",2],[133,"study","يدرس / دراسة",2],[134,"why","لماذا",2],[135,"few","قليل",2],[136,"game","لعبة",2],[137,"might","ربما / قد",2],[138,"think","يفكر / يعتقد",2],[139,"free","حر / مجاني",2],[140,"too","أيضاً / جداً",2],[141,"had","كان يملك",2],[142,"hi","مرحباً",2],[143,"right","صحيح / يمين / حق",2],[144,"still","ما زال / ساكن",2],[145,"system","نظام",2],[146,"after","بعد",2],[147,"computer","حاسوب",2],[148,"best","الأفضل",2],[149,"must","يجب",2],[150,"her","لها / هي",2],[151,"life","حياة",2],[152,"since","منذ",2],[153,"could","استطاع",2],[154,"does","يفعل",2],[155,"now","الآن",2],[156,"during","أثناء / خلال",2],[157,"learn","يتعلم",2],[158,"around","حول",2],[159,"usually","عادةً",2],[160,"form","شكل / استمارة",2],[161,"meat","لحم",2],[162,"air","هواء",2],[163,"day","يوم",2],[164,"place","مكان",2],[165,"become","يصبح",2],[166,"number","رقم / عدد",2],[167,"public","عام / جمهور",2],[168,"read","يقرأ",2],[169,"keep","يحتفظ / يحافظ",2],[170,"part","جزء",2],[171,"start","يبدأ / بداية",2],[172,"year","سنة / عام",2],[173,"every","كل",2],[174,"field","حقل / مجال",2],[175,"large","كبير",2],[176,"once","مرة واحدة",2],[177,"available","متاح / متوفر",2],[178,"down","أسفل",2],[179,"give","يعطي",2],[180,"fish","سمك",2],[181,"human","إنسان / بشري",2],[182,"both","كلاهما",2],[183,"local","محلي",2],[184,"sure","متأكد",2],[185,"something","شيء ما",2],[186,"without","بدون",2],[187,"come","يأتي",2],[188,"me","أنا (مفعول)",2],[189,"back","ظهر / للخلف",2],[190,"better","أفضل",2],[191,"general","عام / لواء",2],[192,"process","عملية / معالجة",2],[193,"she","هي",2],[194,"heat","حرارة",2],[195,"thanks","شكراً",2],[196,"specific","محدد",2],[197,"enough","كافٍ",2],[198,"long","طويل",2],[199,"lot","كثير / قطعة أرض",2],[200,"hand","يد",2],[201,"popular","شعبي / شائع",2],[202,"small","صغير",2],[203,"though","رغم أن",2],[204,"experience","خبرة / تجربة",2],[205,"include","يشمل / يتضمن",2],[206,"job","وظيفة",2],[207,"music","موسيقى",2],[208,"person","شخص",2],[209,"really","حقاً",2],[210,"although","على الرغم من",2],[211,"thank","يشكر",2],[212,"book","كتاب",2],[213,"early","مبكر",2],[214,"reading","قراءة",2],[215,"end","نهاية / ينهي",2],[216,"method","طريقة / أسلوب",2],[217,"never","أبداً",2],[218,"less","أقل",2],[219,"play","يلعب / مسرحية",2],[220,"able","قادر",2],[221,"data","بيانات",2],[222,"feel","يشعر",2],[223,"high","عالٍ / مرتفع",2],[224,"off","مغلق / بعيداً",2],[225,"point","نقطة",2],[226,"type","نوع / يكتب",2],[227,"whether","سواء / أم",2],[228,"food","طعام",2],[229,"understanding","فهم / استيعاب",3],[230,"here","هنا",3],[231,"home","منزل / وطن",3],[232,"certain","مؤكد / معين",3],[233,"economy","اقتصاد",3],[234,"little","قليل / صغير",3],[235,"theory","نظرية",3],[236,"tonight","الليلة",3],[237,"law","قانون",3],[238,"put","يضع",3],[239,"under","تحت",3],[240,"value","قيمة",3],[241,"always","دائماً",3],[242,"body","جسم / هيئة",3],[243,"common","شائع / مشترك",3],[244,"market","سوق",3],[245,"set","مجموعة / يضبط",3],[246,"bird","طائر",3],[247,"guide","مرشد / يوجه",3],[248,"provide","يزود / يوفر",3],[249,"change","تغيير / يتغير",3],[250,"interest","اهتمام / فائدة",3],[251,"literature","أدب",3],[252,"sometimes","أحياناً",3],[253,"problem","مشكلة",3],[254,"say","يقول",3],[255,"next","التالي",3],[256,"create","ينشئ / يبدع",3],[257,"simple","بسيط",3],[258,"software","برمجيات",3],[259,"state","حالة / دولة",3],[260,"together","معاً",3],[261,"control","تحكم / يسيطر",3],[262,"knowledge","معرفة",3],[263,"power","قوة / طاقة",3],[264,"radio","مذياع / راديو",3],[265,"ability","قدرة",3],[266,"basic","أساسي",3],[267,"course","مسار / دورة",3],[268,"economics","علم الاقتصاد",3],[269,"hard","صعب / صلب",3],[270,"add","يضيف",3],[271,"company","شركة",3],[272,"known","معروف",3],[273,"love","حب / يحب",3],[274,"past","ماضٍ",3],[275,"price","سعر",3],[276,"size","حجم / مقاس",3],[277,"away","بعيداً",3],[278,"big","كبير",3],[279,"internet","إنترنت",3],[280,"possible","ممكن",3],[281,"television","تلفاز",3],[282,"three","ثلاثة",3],[283,"understand","يفهم",3],[284,"various","متنوع",3],[285,"yourself","نفسك",3],[286,"card","بطاقة",3],[287,"difficult","صعب",3],[288,"including","بما في ذلك",3],[289,"list","قائمة",3],[290,"mind","عقل / يمانع",3],[291,"particular","معين / خاص",3],[292,"science","علوم",3],[293,"trade","تجارة",3],[294,"consider","يعتبر / يفكر في",3],[295,"either","إما / أي منهما",3],[296,"library","مكتبة",3],[297,"likely","محتمل",3],[298,"nature","طبيعة",3],[299,"fact","حقيقة",3],[300,"line","خط / سطر",3],[301,"product","منتج",3],[302,"care","رعاية / يهتم",3],[303,"group","مجموعة",3],[304,"idea","فكرة",3],[305,"risk","مخاطرة / خطر",3],[306,"several","عدة / العديد من",3],[307,"someone","شخص ما",3],[308,"temperature","درجة الحرارة",3],[309,"united","متحد",3],[310,"word","كلمة",3],[311,"fat","دهن / سمين",3],[312,"force","قوة / يجبر",3],[313,"key","مفتاح",3],[314,"light","ضوء / خفيف",3],[315,"simply","ببساطة",3],[316,"today","اليوم",3],[317,"training","تدريب",3],[318,"until","حتى",3],[319,"major","رئيسي / تخصص",3],[320,"name","اسم",3],[321,"personal","شخصي",3],[322,"school","مدرسة",3],[323,"top","قمة / أعلى",3],[324,"current","حالي / تيار",3],[325,"generally","عموماً",3],[326,"historical","تاريخي",3],[327,"investment","استثمار",3],[328,"left","يسار / غادر",3],[329,"national","وطني / قومي",3],[330,"amount","كمية / مبلغ",3],[331,"level","مستوى",3],[332,"order","ترتيب / أمر / طلب",3],[333,"practice","ممارسة / تمرين",3],[334,"research","بحث / أبحاث",3],[335,"sense","حاسة / معنى",3],[336,"service","خدمة",3],[337,"area","منطقة / مساحة",3],[338,"cut","يقطع",3],[339,"hot","حار / ساخن",3],[340,"instead","بدلاً من ذلك",3],[341,"least","الأقل",3],[342,"natural","طبيعي",3],[343,"physical","جسدي / فيزيائي",4],[344,"piece","قطعة",4],[345,"show","يعرض / عرض",4],[346,"society","مجتمع",4],[347,"try","يحاول / تجربة",4],[348,"check","يفحص / تحقق",4],[349,"choose","يختار",4],[350,"develop","يطور",4],[351,"second","ثانٍ / ثانية",4],[352,"useful","مفيد",4],[353,"web","شبكة / ويب",4],[354,"activity","نشاط",4],[355,"boss","مدير / رئيس",4],[356,"short","قصير",4],[357,"story","قصة",4],[358,"call","مكالمة / ينادي",4],[359,"industry","صناعة",4],[360,"last","أخير / يدوم",4],[361,"media","إعلام",4],[362,"mental","عقلي / ذهني",4],[363,"move","يتحرك / حركة",4],[364,"pay","يدفع",4],[365,"sport","رياضة",4],[366,"thing","شيء",4],[367,"actually","في الحقيقة",4],[368,"against","ضد",4],[369,"far","بعيد",4],[370,"fun","مرح / متعة",4],[371,"house","منزل / بيت",4],[372,"let","يترك / يدع",4],[373,"page","صفحة",4],[374,"remember","يتذكر",4],[375,"term","مصطلح / فصل دراسي",4],[376,"test","اختبار / يختبر",4],[377,"within","داخل / خلال",4],[378,"along","على طول",4],[379,"answer","إجابة / يجيب",4],[380,"increase","زيادة / يزيد",4],[381,"oven","فرن",4],[382,"quite","إلى حد ما / تماماً",4],[383,"scared","خائف",4],[384,"single","مفرد / واحد",4],[385,"sound","صوت / يبدو",4],[386,"again","مرة أخرى",4],[387,"community","مجتمع",4],[388,"definition","تعريف",4],[389,"focus","تركيز / يركز",4],[390,"individual","فرد / فردي",4],[391,"matter","موضوع / مادة / يهم",4],[392,"safety","سلامة / أمان",4],[393,"turn","دور / ينعطف",4],[394,"everything","كل شيء",4],[395,"kind","نوع / لطيف",4],[396,"quality","جودة",4],[397,"soil","تربة",4],[398,"ask","يسأل / يطلب",4],[399,"board","لوح / مجلس",4],[400,"buy","يشتري",4],[401,"development","تطوير / تنمية",4],[402,"guard","حارس / يحمي",4],[403,"hold","يمسك / يحمل",4],[404,"language","لغة",4],[405,"later","لاحقاً",4],[406,"main","رئيسي",4],[407,"offer","عرض / يقدم",4],[408,"oil","نفط / زيت",4],[409,"picture","صورة",4],[410,"potential","إمكانية / محتمل",4],[411,"professional","محترف / مهني",4],[412,"rather","بدلاً من / إلى حد ما",4],[413,"access","وصول / دخول",4],[414,"additional","إضافي",4],[415,"almost","تقريباً",4],[416,"especially","خاصةً",4],[417,"garden","حديقة",4],[418,"international","دولي",4],[419,"lower","أدنى / يخفض",4],[420,"management","إدارة",4],[421,"open","يفتح / مفتوح",4],[422,"player","لاعب",4],[423,"range","نطاق / مدى",4],[424,"rate","معدل / سعر",4],[425,"reason","سبب",4],[426,"travel","سفر / يسافر",4],[427,"variety","تنوع / تشكيلة",4],[428,"video","فيديو",4],[429,"week","أسبوع",4],[430,"above","فوق / أعلى",4],[431,"according","وفقاً لـ",4],[432,"cook","يطبخ",4],[433,"determine","يحدد / يقرر",4],[434,"future","مستقبل",4],[435,"site","موقع",4],[436,"alternative","بديل",4],[437,"demand","طلب / يطلب",4],[438,"ever","أبداً / في أي وقت",4],[439,"exercise","تمرين / يمارس",4],[440,"following","التالي / متابعة",4],[441,"image","صورة",4],[442,"quickly","بسرعة",4],[443,"special","خاص / مميز",4],[444,"working","عمل / عامل",4],[445,"case","حالة / قضية",4],[446,"cause","سبب / يسبب",4],[447,"coast","ساحل",4],[448,"probably","على الأرجح",4],[449,"security","أمن / أمان",4],[450,"true","صحيح / حقيقي",4],[451,"whole","كامل / كل",4],[452,"action","فعل / عمل",4],[453,"age","عمر / سن",4],[454,"among","بين / ضمن",4],[455,"bad","سيئ",4],[456,"boat","قارب",5],[457,"country","بلد / دولة",5],[458,"dance","يرقص / رقص",5],[459,"exam","امتحان",5],[460,"excuse","عذر / يعذر",5],[461,"grow","ينمو / يزرع",5],[462,"movie","فيلم",5],[463,"organization","منظمة",5],[464,"record","سجل / يسجل",5],[465,"result","نتيجة",5],[466,"section","قسم / جزء",5],[467,"across","عبر",5],[468,"already","بالفعل",5],[469,"below","أسفل / تحت",5],[470,"building","مبنى / بناء",5],[471,"mouse","فأر",5],[472,"allow","يسمح",5],[473,"cash","نقد / مال",5],[474,"class","صف / فئة",5],[475,"clear","واضح / صافي",5],[476,"dry","جاف",5],[477,"easy","سهل",5],[478,"emotional","عاطفي",5],[479,"equipment","معدات",5],[480,"live","يعيش / مباشر",5],[481,"nothing","لا شيء",5],[482,"period","فترة / مدة",5],[483,"physics","فيزياء",5],[484,"plan","خطة / يخطط",5],[485,"store","متجر / يخزن",5],[486,"tax","ضريبة",5],[487,"analysis","تحليل",5],[488,"cold","بارد",5],[489,"commercial","تجاري",5],[490,"directly","مباشرةً",5],[491,"full","ممتلئ / كامل",5],[492,"involved","متورط / مشترك",5],[493,"itself","نفسه (غير عاقل)",5],[494,"low","منخفض",5],[495,"old","قديم / كبير السن",5],[496,"policy","سياسة / نهج",5],[497,"political","سياسي",5],[498,"purchase","شراء / يشتري",5],[499,"series","سلسلة",5],[500,"side","جانب",5],[501,"subject","موضوع / مادة",5],[502,"supply","إمداد / يزود",5],[503,"therefore","لذلك / وبالتالي",5],[504,"thought","فكرة / اعتقد",5],[505,"basis","أساس",5],[506,"boyfriend","صديق / حبيب",5],[507,"deal","صفقة / يتعامل",5],[508,"direction","اتجاه",5],[509,"mean","يعني / متوسط",5],[510,"primary","أساسي / ابتدائي",5],[511,"space","مساحة / فضاء",5],[512,"strategy","استراتيجية",5],[513,"technology","تكنولوجيا",5],[514,"worth","يستحق / قيمة",5],[515,"army","جيش",5],[516,"camera","كاميرا",5],[517,"fall","يسقط / خريف",5],[518,"freedom","حرية",5],[519,"paper","ورق",5],[520,"rule","قاعدة / يحكم",5],[521,"similar","مشابه",5],[522,"stock","مخزون / أسهم",5],[523,"weather","طقس",5],[524,"yet","حتى الآن / بعد",5],[525,"bring","يجلب / يحضر",5],[526,"chance","فرصة / صدفة",5],[527,"environment","بيئة",5],[528,"everyone","الجميع",5],[529,"figure","رقم / شكل",5],[530,"improve","يحسّن",5],[531,"man","رجل",5],[532,"model","نموذج",5],[533,"necessary","ضروري",5],[534,"positive","إيجابي",5],[535,"produce","ينتج",5],[536,"search","بحث / يبحث",5],[537,"source","مصدر",5],[538,"beginning","بداية",5],[539,"child","طفل",5],[540,"earth","الأرض / تراب",5],[541,"else","آخر / وإلا",5],[542,"healthy","صحي",5],[543,"instance","مثال / حالة",5],[544,"maintain","يحافظ على / يصون",5],[545,"month","شهر",5],[546,"present","حاضر / هدية / يقدم",5],[547,"program","برنامج",5],[548,"spend","ينفق / يقضي",5],[549,"talk","يتحدث / حديث",5],[550,"truth","حقيقة",5],[551,"upset","منزعج / يزعج",5],[552,"begin","يبدأ",5],[553,"chicken","دجاج",5],[554,"close","يغلق / قريب",5],[555,"creative","مبدع",5],[556,"design","تصميم / يصمم",5],[557,"feature","ميزة / خاصية",5],[558,"financial","مالي",5],[559,"head","رأس / يتجه",5],[560,"marketing","تسويق",5],[561,"material","مادة",5],[562,"medical","طبي",5],[563,"purpose","غرض / هدف",5],[564,"question","سؤال",5],[565,"rock","صخرة / صخر",5],[566,"salt","ملح",5],[567,"tell","يخبر",5],[568,"themselves","أنفسهم",5],[569,"traditional","تقليدي",6],[570,"university","جامعة",6],[571,"writing","كتابة",6],[572,"act","يتصرف / فعل",6],[573,"article","مقال / أداة",6],[574,"birth","ولادة / ميلاد",6],[575,"car","سيارة",6],[576,"cost","تكلفة / يكلف",6],[577,"department","قسم",6],[578,"difference","فرق / اختلاف",6],[579,"dog","كلب",6],[580,"drive","يقود",6],[581,"exist","يوجد",6],[582,"federal","فيدرالي / اتحادي",6],[583,"goal","هدف",6],[584,"green","أخضر",6],[585,"late","متأخر",6],[586,"news","أخبار",6],[587,"object","شيء / هدف / يعترض",6],[588,"scale","مقياس / ميزان",6],[589,"sun","شمس",6],[590,"support","دعم / يدعم",6],[591,"tend","يميل إلى",6],[592,"thus","وبالتالي / هكذا",6],[593,"audience","جمهور",6],[594,"enjoy","يستمتع",6],[595,"entire","كامل / بأكمله",6],[596,"fishing","صيد السمك",6],[597,"fit","مناسب / لائق",6],[598,"glad","سعيد / مسرور",6],[599,"growth","نمو",6],[600,"income","دخل / إيراد",6],[601,"marriage","زواج",6],[602,"note","ملاحظة / يلاحظ",6],[603,"perform","يؤدي / ينفذ",6],[604,"profit","ربح",6],[605,"proper","مناسب / لائق",6],[606,"related","مرتبط / ذو صلة",6],[607,"remove","يزيل",6],[608,"rent","إيجار / يستأجر",6],[609,"return","يعود / عودة",6],[610,"run","يجري / يدير",6],[611,"speed","سرعة",6],[612,"strong","قوي",6],[613,"style","أسلوب / نمط",6],[614,"throughout","طوال / عبر",6],[615,"user","مستخدم",6],[616,"war","حرب",6],[617,"actual","فعلي / حقيقي",6],[618,"appropriate","مناسب",6],[619,"bank","بنك / ضفة",6],[620,"combination","مزيج / توليفة",6],[621,"complex","معقد / مجمع",6],[622,"content","محتوى / راضٍ",6],[623,"craft","حرفة / مهنة",6],[624,"due","مستحق / بسبب",6],[625,"easily","بسهولة",6],[626,"effective","فعّال",6],[627,"eventually","في النهاية",6],[628,"exactly","بالضبط",6],[629,"failure","فشل",6],[630,"half","نصف",6],[631,"inside","داخل",6],[632,"meaning","معنى",6],[633,"medicine","دواء / طب",6],[634,"middle","وسط / منتصف",6],[635,"outside","خارج",6],[636,"philosophy","فلسفة",6],[637,"regular","منتظم / عادي",6],[638,"reserve","احتياطي / يحجز",6],[639,"standard","معيار / قياسي",6],[640,"bus","حافلة / أتوبيس",6],[641,"decide","يقرر",6],[642,"exchange","تبادل / يتبادل",6],[643,"eye","عين",6],[644,"fast","سريع",6],[645,"fire","نار / حريق",6],[646,"identify","يتعرف على / يحدد",6],[647,"independent","مستقل",6],[648,"leave","يغادر / يترك",6],[649,"original","أصلي",6],[650,"position","موقع / منصب",6],[651,"pressure","ضغط",6],[652,"reach","يصل إلى",6],[653,"rest","راحة / الباقي",6],[654,"serve","يخدم",6],[655,"stress","توتر / ضغط",6],[656,"teacher","معلم",6],[657,"watch","يشاهد / ساعة يد",6],[658,"wide","واسع / عريض",6],[659,"advantage","ميزة",6],[660,"beautiful","جميل",6],[661,"benefit","فائدة / منفعة",6],[662,"box","صندوق / علبة",6],[663,"charge","رسوم / يشحن / يتهم",6],[664,"communication","تواصل / اتصال",6],[665,"complete","يكمل / كامل",6],[666,"continue","يستمر",6],[667,"frame","إطار",6],[668,"issue","قضية / مشكلة",6],[669,"limited","محدود",6],[670,"night","ليل",6],[671,"protect","يحمي",6],[672,"require","يتطلب",6],[673,"significant","مهم / ملحوظ",6],[674,"step","خطوة",6],[675,"successful","ناجح",6],[676,"unless","ما لم / إلا إذا",6],[677,"active","نشيط",6],[678,"break","يكسر / استراحة",6],[679,"chemistry","كيمياء",6],[680,"cycle","دورة / دراجة",6],[681,"disease","مرض",6],[682,"disk","قرص",7],[683,"electrical","كهربائي",7],[684,"energy","طاقة",7],[685,"expensive","غالٍ / مكلف",7],[686,"face","وجه / يواجه",7],[687,"interested","مهتم",7],[688,"item","عنصر",7],[689,"metal","معدن",7],[690,"nation","أمة / دولة",7],[691,"negative","سلبي",7],[692,"occur","يحدث",7],[693,"paint","يرسم / يدهن",7],[694,"pregnant","حامل",7],[695,"review","مراجعة / يراجع",7],[696,"road","طريق",7],[697,"role","دور",7],[698,"room","غرفة / مساحة",7],[699,"safe","آمن",7],[700,"screen","شاشة",7],[701,"soup","حساء / شوربة",7],[702,"stay","يبقى / يقيم",7],[703,"structure","هيكل / بنية",7],[704,"view","رأي / منظر",7],[705,"visit","يزور / زيارة",7],[706,"visual","بصري / مرئي",7],[707,"write","يكتب",7],[708,"wrong","خطأ / خاطئ",7],[709,"account","حساب",7],[710,"advertising","إعلان",7],[711,"affect","يؤثر",7],[712,"ago","منذ / مضى",7],[713,"anyone","أي شخص",7],[714,"approach","يقترب / نهج",7],[715,"avoid","يتجنب",7],[716,"ball","كرة",7],[717,"behind","خلف",7],[718,"certainly","بالتأكيد",7],[719,"concerned","مهتم / قلق",7],[720,"cover","غطاء / يغطي",7],[721,"discipline","انضباط / تخصص",7],[722,"location","موقع / مكان",7],[723,"medium","متوسط / وسط",7],[724,"normally","عادةً / بشكل طبيعي",7],[725,"prepare","يُعدّ / يجهّز",7],[726,"quick","سريع",7],[727,"ready","جاهز",7],[728,"report","تقرير / يبلّغ",7],[729,"rise","يرتفع / ارتفاع",7],[730,"share","يشارك / حصة",7],[731,"success","نجاح",7],[732,"addition","إضافة",7],[733,"apartment","شقة",7],[734,"balance","توازن / رصيد",7],[735,"bit","قليل / قطعة صغيرة",7],[736,"black","أسود",7],[737,"bottom","قاع / أسفل",7],[738,"build","يبني",7],[739,"choice","اختيار",7],[740,"education","تعليم",7],[741,"gift","هدية / موهبة",7],[742,"impact","تأثير / صدمة",7],[743,"machine","آلة",7],[744,"math","رياضيات",7],[745,"moment","لحظة",7],[746,"painting","لوحة / رسم",7],[747,"politics","سياسة",7],[748,"shape","شكل",7],[749,"straight","مستقيم",7],[750,"tool","أداة",7],[751,"walk","يمشي / مشي",7],[752,"white","أبيض",7],[753,"wind","رياح",7],[754,"achieve","يحقق / ينجز",7],[755,"address","عنوان / يخاطب",7],[756,"attention","انتباه",7],[757,"average","متوسط / معدل",7],[758,"believe","يؤمن / يصدق",7],[759,"beyond","ما وراء / أبعد من",7],[760,"career","مسار مهني",7],[761,"culture","ثقافة",7],[762,"decision","قرار",7],[763,"direct","مباشر / يوجّه",7],[764,"event","حدث",7],[765,"excellent","ممتاز",7],[766,"extra","إضافي",7],[767,"intelligent","ذكي",7],[768,"interesting","مثير للاهتمام",7],[769,"junior","مبتدئ / أصغر",7],[770,"morning","صباح",7],[771,"pick","يختار / يلتقط",7],[772,"poor","فقير / ضعيف",7],[773,"pot","وعاء / إناء",7],[774,"pretty","جميل / إلى حد ما",7],[775,"property","ملكية / خاصية",7],[776,"receive","يستلم / يتلقى",7],[777,"seem","يبدو",7],[778,"shopping","تسوق",7],[779,"sign","إشارة / يوقّع",7],[780,"student","طالب",7],[781,"table","طاولة / جدول",7],[782,"task","مهمة",7],[783,"unique","فريد من نوعه",7],[784,"wood","خشب",7],[785,"anything","أي شيء",7],[786,"classic","كلاسيكي",7],[787,"competition","منافسة",7],[788,"condition","حالة / شرط",7],[789,"contact","اتصال / يتواصل",7],[790,"credit","ائتمان / رصيد",7],[791,"currently","حالياً",7],[792,"discuss","يناقش",7],[793,"distribution","توزيع",7],[794,"egg","بيضة",7],[795,"entertainment","ترفيه",8],[796,"final","نهائي",8],[797,"happy","سعيد",8],[798,"hope","أمل / يأمل",8],[799,"ice","جليد / ثلج",8],[800,"lift","يرفع / مصعد",8],[801,"mix","يمزج / خليط",8],[802,"network","شبكة",8],[803,"north","شمال",8],[804,"office","مكتب",8],[805,"overall","شامل / إجمالي",8],[806,"population","سكان / تعداد",8],[807,"president","رئيس",8],[808,"private","خاص",8],[809,"realize","يدرك",8],[810,"responsible","مسؤول",8],[811,"separate","منفصل / يفصل",8],[812,"square","مربع / ميدان",8],[813,"stop","يتوقف / توقف",8],[814,"teach","يعلّم",8],[815,"unit","وحدة",8],[816,"western","غربي",8],[817,"yes","نعم",8],[818,"alone","وحده / بمفرده",8],[819,"attempt","محاولة / يحاول",8],[820,"category","فئة / تصنيف",8],[821,"cigarette","سيجارة",8],[822,"concern","قلق / شأن",8],[823,"contain","يحتوي",8],[824,"context","سياق",8],[825,"cute","لطيف / جذاب",8],[826,"date","تاريخ / موعد",8],[827,"effect","تأثير",8],[828,"extremely","للغاية",8],[829,"familiar","مألوف",8],[830,"finally","أخيراً",8],[831,"fly","يطير / ذبابة",8],[832,"follow","يتبع",8],[833,"helpful","مفيد / متعاون",8],[834,"introduction","مقدمة",8],[835,"link","رابط / يربط",8],[836,"official","رسمي",8],[837,"opportunity","فرصة",8],[838,"perfect","مثالي / كامل",8],[839,"performance","أداء",8],[840,"post","بريد / منشور",8],[841,"recent","حديث / مؤخراً",8],[842,"refer","يشير إلى",8],[843,"solve","يحل",8],[844,"star","نجم",8],[845,"voice","صوت",8],[846,"willing","مستعد / راغب",8],[847,"born","مولود",8],[848,"bright","مشرق / لامع",8],[849,"broad","واسع / عريض",8],[850,"capital","عاصمة / رأس مال",8],[851,"challenge","تحدٍ / يتحدى",8],[852,"comfortable","مريح",8],[853,"constantly","باستمرار",8],[854,"describe","يصف",8],[855,"despite","بالرغم من",8],[856,"driver","سائق",8],[857,"flat","مسطح / شقة",8],[858,"flight","رحلة طيران",8],[859,"friend","صديق",8],[860,"gain","يكسب / ربح",8],[861,"him","هو (مفعول)",8],[862,"length","طول",8],[863,"magazine","مجلة",8],[864,"maybe","ربما",8],[865,"newspaper","جريدة / صحيفة",8],[866,"nice","لطيف",8],[867,"prefer","يفضّل",8],[868,"prevent","يمنع",8],[869,"properly","بشكل صحيح",8],[870,"relationship","علاقة",8],[871,"rich","غني / ثري",8],[872,"save","يحفظ / ينقذ / يوفر",8],[873,"self","نفس / ذات",8],[874,"shot","طلقة / لقطة",8],[875,"soon","قريباً",8],[876,"specifically","تحديداً",8],[877,"stand","يقف / منصة",8],[878,"teaching","تدريس / تعليم",8],[879,"warm","دافئ",8],[880,"wonderful","رائع",8],[881,"young","شاب / صغير السن",8],[882,"ahead","للأمام / مقدماً",8],[883,"brush","فرشاة",8],[884,"cell","خلية / زنزانة",8],[885,"couple","زوجان / ثنائي",8],[886,"daily","يومياً / يومي",8],[887,"dealer","تاجر / موزع",8],[888,"debate","نقاش / مناظرة",8],[889,"discover","يكتشف",8],[890,"ensure","يضمن",8],[891,"exit","مخرج / يخرج",8],[892,"expect","يتوقع",8],[893,"experienced","ذو خبرة",8],[894,"fail","يفشل",8],[895,"finding","اكتشاف / نتيجة",8],[896,"front","أمام / واجهة",8],[897,"function","وظيفة / دالة",8],[898,"heavy","ثقيل",8],[899,"hello","مرحباً",8],[900,"highly","بشدة / للغاية",8],[901,"immediately","فوراً / في الحال",8],[902,"impossible","مستحيل",8],[903,"invest","يستثمر",8],[904,"lack","نقص / يفتقر",8],[905,"lake","بحيرة",8],[906,"lead","يقود / رصاص",8],[907,"listen","يستمع",8],[908,"living","معيشة / حي",9],[909,"member","عضو",9],[910,"message","رسالة",9],[911,"phone","هاتف",9],[912,"plant","نبات / مصنع / يزرع",9],[913,"plastic","بلاستيك",9],[914,"reduce","يقلل / يخفض",9],[915,"relatively","نسبياً",9],[916,"scene","مشهد",9],[917,"serious","جاد / خطير",9],[918,"slowly","ببطء",9],[919,"speak","يتحدث",9],[920,"spot","بقعة / مكان",9],[921,"summer","صيف",9],[922,"taste","طعم / يتذوق",9],[923,"theme","موضوع / سمة",9],[924,"towards","نحو / باتجاه",9],[925,"track","مسار / يتتبع",9],[926,"valuable","قيّم / ذو قيمة",9],[927,"whatever","مهما يكن",9],[928,"wing","جناح",9],[929,"worry","قلق / يقلق",9],[930,"appear","يظهر / يبدو",9],[931,"appearance","مظهر / ظهور",9],[932,"association","جمعية / ارتباط",9],[933,"brain","دماغ / مخ",9],[934,"button","زر",9],[935,"click","ينقر / نقرة",9],[936,"concept","مفهوم",9],[937,"correct","صحيح / يصحح",9],[938,"customer","عميل / زبون",9],[939,"death","موت",9],[940,"desire","رغبة / يرغب",9],[941,"discussion","مناقشة",9],[942,"explain","يشرح",9],[943,"explore","يستكشف",9],[944,"express","يعبّر / سريع",9],[945,"fairly","إلى حد ما / بعدل",9],[946,"fixed","ثابت / مُصلَح",9],[947,"foot","قدم",9],[948,"gas","غاز / بنزين",9],[949,"handle","يتعامل مع / مقبض",9],[950,"housing","إسكان / سكن",9],[951,"huge","ضخم",9],[952,"inflation","تضخم",9],[953,"influence","تأثير / يؤثر",9],[954,"insurance","تأمين",9],[955,"involve","يشمل / يتضمن",9],[956,"leading","قيادي / رائد",9],[957,"lose","يخسر / يفقد",9],[958,"meet","يقابل / يجتمع",9],[959,"mood","مزاج",9],[960,"notice","يلاحظ / إشعار",9],[961,"primarily","بشكل أساسي",9],[962,"rain","مطر / تمطر",9],[963,"rare","نادر",9],[964,"release","إطلاق / يصدر",9],[965,"sell","يبيع",9],[966,"slow","بطيء",9],[967,"technical","تقني / فني",9],[968,"typical","نموذجي / معتاد",9],[969,"upon","على / فور",9],[970,"wall","حائط / جدار",9],[971,"woman","امرأة",9],[972,"advice","نصيحة",9],[973,"afford","يستطيع تحمّل (تكلفة)",9],[974,"agree","يوافق",9],[975,"base","قاعدة / أساس",9],[976,"blood","دم",9],[977,"clean","نظيف / ينظف",9],[978,"competitive","تنافسي",9],[979,"completely","تماماً",9],[980,"critical","حرج / نقدي",9],[981,"damage","ضرر / تلف",9],[982,"distance","مسافة",9],[983,"effort","مجهود / جهد",9],[984,"electronic","إلكتروني",9],[985,"expression","تعبير",9],[986,"feeling","شعور",9],[987,"finish","ينهي / نهاية",9],[988,"fresh","طازج / جديد",9],[989,"hear","يسمع",9],[990,"immediate","فوري",9],[991,"importance","أهمية",9],[992,"normal","عادي / طبيعي",9],[993,"opinion","رأي",9],[994,"otherwise","وإلا / خلاف ذلك",9],[995,"pair","زوج (من شيئين)",9],[996,"payment","دفع / دفعة",9],[997,"plus","زائد / بالإضافة",9],[998,"press","صحافة / يضغط",9],[999,"reality","واقع",9],[1000,"remain","يبقى",9],[1001,"represent","يمثّل",9],[1002,"responsibility","مسؤولية",9],[1003,"ride","يركب / رحلة",9],[1004,"savings","مدخرات",9],[1005,"secret","سر",9],[1006,"situation","موقف / وضع",9],[1007,"skill","مهارة",9],[1008,"spread","ينتشر / انتشار",9],[1009,"spring","ربيع / نبع / زنبرك",9],[1010,"staff","طاقم عمل",9],[1011,"statement","بيان / تصريح",9],[1012,"sugar","سكر",9],[1013,"target","هدف / يستهدف",9],[1014,"text","نص",9],[1015,"tough","قاسٍ / صعب",9],[1016,"ultimately","في النهاية",9],[1017,"wait","ينتظر",9],[1018,"wealth","ثروة",9],[1019,"whenever","كلما / متى ما",9],[1020,"whose","لمَن",9],[1021,"widely","على نطاق واسع",10],[1022,"animal","حيوان",10],[1023,"application","تطبيق / طلب",10],[1024,"apply","يطبق / يتقدم بطلب",10],[1025,"author","مؤلف",10],[1026,"aware","مدرك / واعٍ",10],[1027,"brown","بني",10],[1028,"budget","ميزانية",10],[1029,"cheap","رخيص",10],[1030,"city","مدينة",10],[1031,"complicated","معقد",10],[1032,"county","مقاطعة",10],[1033,"deep","عميق",10],[1034,"depth","عمق",10],[1035,"discount","خصم",10],[1036,"display","عرض / يعرض",10],[1037,"educational","تعليمي",10],[1038,"environmental","بيئي",10],[1039,"estate","عقار / ملكية",10],[1040,"file","ملف",10],[1041,"flow","تدفق / يتدفق",10],[1042,"forget","ينسى",10],[1043,"foundation","مؤسسة / أساس",10],[1044,"global","عالمي",10],[1045,"grandmother","جدة",10],[1046,"ground","أرض",10],[1047,"heart","قلب",10],[1048,"hit","يضرب / ضربة",10],[1049,"legal","قانوني",10],[1050,"lesson","درس",10],[1051,"minute","دقيقة",10],[1052,"near","قريب",10],[1053,"objective","هدف / موضوعي",10],[1054,"officer","ضابط / موظف",10],[1055,"perspective","منظور / وجهة نظر",10],[1056,"phase","مرحلة",10],[1057,"photo","صورة",10],[1058,"recently","حديثاً / مؤخراً",10],[1059,"recipe","وصفة",10],[1060,"recommend","يوصي / ينصح",10],[1061,"reference","مرجع",10],[1062,"register","يسجل / سجل",10],[1063,"relevant","ذو صلة",10],[1064,"rely","يعتمد على",10],[1065,"secure","آمن / يؤمّن",10],[1066,"seriously","بجدية",10],[1067,"shoot","يطلق النار / يصوّر",10],[1068,"sky","سماء",10],[1069,"stage","مرحلة / مسرح",10],[1070,"stick","عصا / يلتصق",10],[1071,"studio","استوديو",10],[1072,"thin","نحيف / رقيق",10],[1073,"title","عنوان / لقب",10],[1074,"topic","موضوع",10],[1075,"touch","يلمس / لمسة",10],[1076,"trouble","مشكلة / متاعب",10],[1077,"vary","يتنوع / يختلف",10],[1078,"accurate","دقيق",10],[1079,"advanced","متقدم",10],[1080,"bowl","وعاء / طبق عميق",10],[1081,"bridge","جسر / كوبري",10],[1082,"campaign","حملة",10],[1083,"cancel","يلغي",10],[1084,"capable","قادر",10],[1085,"character","شخصية / حرف",10],[1086,"chemical","كيميائي",10],[1087,"club","نادٍ",10],[1088,"collection","مجموعة",10],[1089,"cool","بارد / رائع",10],[1090,"cry","يبكي / صرخة",10],[1091,"dangerous","خطير",10],[1092,"depression","اكتئاب / كساد",10],[1093,"dump","يلقي / مكب نفايات",10],[1094,"edge","حافة",10],[1095,"evidence","دليل",10],[1096,"extreme","شديد / متطرف",10],[1097,"fan","مروحة / معجب",10],[1098,"frequently","كثيراً / بشكل متكرر",10],[1099,"fully","بالكامل",10],[1100,"generate","يولّد / ينتج",10],[1101,"imagination","خيال",10],[1102,"letter","رسالة / حرف",10],[1103,"lock","قفل / يقفل",10],[1104,"maximum","أقصى / الحد الأقصى",10],[1105,"mostly","غالباً / في معظمه",10],[1106,"myself","نفسي",10],[1107,"naturally","بطبيعة الحال",10],[1108,"nearly","تقريباً",10],[1109,"novel","رواية / جديد",10],[1110,"obtain","يحصل على",10],[1111,"occasionally","أحياناً",10],[1112,"option","خيار",10],[1113,"organized","منظم",10],[1114,"pack","حزمة / يعبئ",10],[1115,"park","حديقة / يركن",10],[1116,"passion","شغف",10],[1117,"percentage","نسبة مئوية",10],[1118,"plenty","وفرة / كثير",10],[1119,"push","يدفع (للأمام)",10],[1120,"quarter","ربع",10],[1121,"resource","مورد",10],[1122,"select","يختار",10],[1123,"setting","إعداد / بيئة",10],[1124,"skin","جلد / بشرة",10],[1125,"sort","نوع / يفرز",10],[1126,"weight","وزن",10],[1127,"accept","يقبل",10],[1128,"ad","إعلان",10],[1129,"agency","وكالة",10],[1130,"baby","طفل رضيع",10],[1131,"background","خلفية",10],[1132,"carefully","بحرص / بعناية",10],[1133,"carry","يحمل",10],[1134,"clearly","بوضوح",11],[1135,"college","كلية",11],[1136,"communicate","يتواصل",11],[1137,"complain","يشكو",11],[1138,"conflict","صراع / نزاع",11],[1139,"connection","اتصال / رابط",11],[1140,"criticism","نقد",11],[1141,"debt","دَين",11],[1142,"depend","يعتمد على",11],[1143,"description","وصف",11],[1144,"die","يموت",11],[1145,"dish","طبق",11],[1146,"dramatic","درامي / مثير",11],[1147,"eat","يأكل",11],[1148,"efficient","كفء / فعّال",11],[1149,"enter","يدخل",11],[1150,"essentially","بشكل أساسي",11],[1151,"exact","دقيق / بالضبط",11],[1152,"factor","عامل",11],[1153,"fair","عادل / معرض",11],[1154,"fill","يملأ",11],[1155,"fine","جيد / غرامة",11],[1156,"formal","رسمي",11],[1157,"forward","للأمام",11],[1158,"fruit","فاكهة",11],[1159,"glass","زجاج / كوب",11],[1160,"happen","يحدث",11],[1161,"indicate","يشير إلى",11],[1162,"joint","مشترك / مفصل",11],[1163,"jump","يقفز",11],[1164,"kick","يركل / ركلة",11],[1165,"master","سيد / يتقن / ماجستير",11],[1166,"memory","ذاكرة",11],[1167,"muscle","عضلة",11],[1168,"opposite","عكس / مقابل",11],[1169,"pass","يمر / ينجح",11],[1170,"patience","صبر",11],[1171,"pitch","ملعب / درجة صوت",11],[1172,"possibly","ربما / من المحتمل",11],[1173,"powerful","قوي",11],[1174,"red","أحمر",11],[1175,"remote","بعيد / جهاز تحكم",11],[1176,"secretary","سكرتير",11],[1177,"slightly","قليلاً",11],[1178,"solution","حل",11],[1179,"somewhat","إلى حد ما",11],[1180,"strength","قوة",11],[1181,"suggest","يقترح",11],[1182,"survive","ينجو",11],[1183,"total","مجموع / إجمالي",11],[1184,"traffic","حركة المرور",11],[1185,"treat","يعامل / يعالج",11],[1186,"trip","رحلة",11],[1187,"vast","واسع / شاسع",11],[1188,"vegetable","خضروات",11],[1189,"abuse","إساءة / سوء استخدام",11],[1190,"administration","إدارة",11],[1191,"appeal","مناشدة / جاذبية",11],[1192,"appreciate","يقدّر",11],[1193,"aspect","جانب / مظهر",11],[1194,"attitude","موقف / سلوك",11],[1195,"beat","يضرب / يهزم",11],[1196,"burn","يحرق",11],[1197,"chart","رسم بياني / جدول",11],[1198,"compare","يقارن",11],[1199,"deposit","وديعة / يودع",11],[1200,"director","مدير / مخرج",11],[1201,"equally","بالتساوي",11],[1202,"foreign","أجنبي",11],[1203,"gear","معدات / ترس",11],[1204,"greatly","كثيراً / بشدة",11],[1205,"hungry","جائع",11],[1206,"ideal","مثالي",11],[1207,"imagine","يتخيل",11],[1208,"kitchen","مطبخ",11],[1209,"land","أرض / يهبط",11],[1210,"log","سجل",11],[1211,"lost","مفقود / ضائع",11],[1212,"manage","يدير / يتمكن من",11],[1213,"mother","أم",11],[1214,"necessarily","بالضرورة",11],[1215,"net","شبكة / صافي",11],[1216,"party","حفلة / حزب",11],[1217,"personality","شخصية",11],[1218,"personally","شخصياً",11],[1219,"practical","عملي",11],[1220,"principle","مبدأ",11],[1221,"print","يطبع / طباعة",11],[1222,"psychological","نفسي",11],[1223,"psychology","علم النفس",11],[1224,"raise","يرفع / يربي",11],[1225,"rarely","نادراً",11],[1226,"recommendation","توصية",11],[1227,"regularly","بانتظام",11],[1228,"relative","نسبي / قريب",11],[1229,"response","استجابة / رد",11],[1230,"sale","بيع / تخفيض",11],[1231,"season","موسم / فصل",11],[1232,"selection","اختيار",11],[1233,"severe","شديد / قاسٍ",11],[1234,"signal","إشارة",11],[1235,"similarly","بالمثل",11],[1236,"sleep","ينام / نوم",11],[1237,"smooth","ناعم / سلس",11],[1238,"somewhere","في مكان ما",11],[1239,"spirit","روح",11],[1240,"storage","تخزين",11],[1241,"street","شارع",11],[1242,"suitable","مناسب",11],[1243,"tree","شجرة",11],[1244,"version","إصدار / نسخة",11],[1245,"wave","موجة / يلوّح",11],[1246,"advance","يتقدم / مقدماً",11],[1247,"alcohol","كحول",12],[1248,"anywhere","في أي مكان",12],[1249,"argument","جدال / حجة",12],[1250,"basically","أساساً",12],[1251,"belt","حزام",12],[1252,"bench","مقعد طويل",12],[1253,"closed","مغلق",12],[1254,"closely","عن كثب",12],[1255,"commission","لجنة / عمولة",12],[1256,"complaint","شكوى",12],[1257,"connect","يتصل / يربط",12],[1258,"consist","يتكون من",12],[1259,"contract","عقد",12],[1260,"contribute","يساهم",12],[1261,"copy","ينسخ / نسخة",12],[1262,"dark","مظلم / داكن",12],[1263,"differ","يختلف",12],[1264,"double","مزدوج / ضعف",12],[1265,"draw","يرسم / يسحب",12],[1266,"drop","يسقط / قطرة",12],[1267,"effectively","بفعالية",12],[1268,"emphasis","تشديد / تركيز",12],[1269,"encourage","يشجع",12],[1270,"equal","مساوٍ / يساوي",12],[1271,"everybody","الجميع",12],[1272,"expand","يتوسع / يوسّع",12],[1273,"firm","شركة / حازم",12],[1274,"fix","يصلح / يثبت",12],[1275,"frequent","متكرر",12],[1276,"highway","طريق سريع",12],[1277,"hire","يوظف / يستأجر",12],[1278,"initially","في البداية",12],[1279,"internal","داخلي",12],[1280,"join","ينضم",12],[1281,"kill","يقتل",12],[1282,"literally","حرفياً",12],[1283,"loss","خسارة",12],[1284,"mainly","أساساً / خاصةً",12],[1285,"membership","عضوية",12],[1286,"merely","مجرد / فقط",12],[1287,"minimum","الحد الأدنى",12],[1288,"numerous","عديد / كثير",12],[1289,"path","مسار / طريق",12],[1290,"possession","ملكية / حيازة",12],[1291,"preparation","تحضير / إعداد",12],[1292,"progress","تقدم",12],[1293,"project","مشروع",12],[1294,"prove","يثبت",12],[1295,"react","يتفاعل / يستجيب",12],[1296,"recognize","يتعرف على",12],[1297,"relax","يسترخي",12],[1298,"replace","يستبدل",12],[1299,"sea","بحر",12],[1300,"sensitive","حساس",12],[1301,"sit","يجلس",12],[1302,"south","جنوب",12],[1303,"status","حالة / وضع",12],[1304,"steak","شريحة لحم",12],[1305,"stuff","أشياء / أغراض",12],[1306,"sufficient","كافٍ",12],[1307,"tap","صنبور / ينقر",12],[1308,"ticket","تذكرة",12],[1309,"tour","جولة",12],[1310,"union","اتحاد / نقابة",12],[1311,"unusual","غير عادي",12],[1312,"win","يفوز",12],[1313,"agreement","اتفاق",12],[1314,"angle","زاوية",12],[1315,"attack","هجوم / يهاجم",12],[1316,"blue","أزرق",12],[1317,"borrow","يستعير / يقترض",12],[1318,"breakfast","إفطار",12],[1319,"cancer","سرطان",12],[1320,"claim","يدّعي / مطالبة",12],[1321,"confidence","ثقة",12],[1322,"consistent","متسق / ثابت",12],[1323,"constant","ثابت / مستمر",12],[1324,"cultural","ثقافي",12],[1325,"currency","عملة",12],[1326,"daughter","ابنة",12],[1327,"degree","درجة / شهادة",12],[1328,"doctor","طبيب",12],[1329,"dot","نقطة",12],[1330,"drag","يسحب / يجر",12],[1331,"dream","حلم / يحلم",12],[1332,"drink","يشرب / مشروب",12],[1333,"duty","واجب",12],[1334,"earn","يكسب",12],[1335,"emphasize","يؤكد على",12],[1336,"employment","توظيف",12],[1337,"enable","يمكّن",12],[1338,"engineering","هندسة",12],[1339,"entry","دخول / مدخل",12],[1340,"essay","مقال",12],[1341,"existing","حالي / موجود",12],[1342,"famous","مشهور",12],[1343,"father","أب",12],[1344,"fee","رسوم / أجر",12],[1345,"finance","تمويل / مالية",12],[1346,"gently","بلطف",12],[1347,"guess","يخمن",12],[1348,"hopefully","نأمل / على أمل",12],[1349,"hour","ساعة",12],[1350,"interaction","تفاعل",12],[1351,"juice","عصير",12],[1352,"limit","حد / يحد",12],[1353,"luck","حظ",12],[1354,"milk","حليب",12],[1355,"minor","ثانوي / قاصر",12],[1356,"mixed","مختلط",12],[1357,"mouth","فم",12],[1358,"nor","ولا",12],[1359,"operate","يعمل / يشغّل",12],[1360,"originally","في الأصل",13],[1361,"peace","سلام",13],[1362,"pipe","أنبوب",13],[1363,"please","من فضلك / يُرضي",13],[1364,"preference","تفضيل",13],[1365,"mixture","خليط / مزيج",13],[1366,"previous","سابق",13],[1367,"pull","يسحب",13],[1368,"pure","نقي / صافي",13],[1369,"raw","خام / نيء",13],[1370,"reflect","يعكس",13],[1371,"region","منطقة / إقليم",13],[1372,"republic","جمهورية",13],[1373,"roughly","تقريباً / بخشونة",13],[1374,"seat","مقعد",13],[1375,"send","يرسل",13],[1376,"significantly","بشكل ملحوظ",13],[1377,"soft","ناعم / طري",13],[1378,"solid","صلب",13],[1379,"stable","مستقر",13],[1380,"storm","عاصفة",13],[1381,"substance","مادة / جوهر",13],[1382,"team","فريق",13],[1383,"tradition","تقليد",13],[1384,"trick","خدعة / حيلة",13],[1385,"virus","فيروس",13],[1386,"wear","يرتدي",13],[1387,"weird","غريب",13],[1388,"wonder","يتعجب / عجيب",13],[1389,"actor","ممثل",13],[1390,"afraid","خائف",13],[1391,"afternoon","بعد الظهر",13],[1392,"amazing","مذهل",13],[1393,"annual","سنوي",13],[1394,"anticipate","يتوقع / يترقب",13],[1395,"assume","يفترض",13],[1396,"bat","مضرب / خفاش",13],[1397,"beach","شاطئ",13],[1398,"blank","فارغ",13],[1399,"busy","مشغول",13],[1400,"catch","يمسك / يصطاد",13],[1401,"chain","سلسلة",13],[1402,"classroom","فصل دراسي",13],[1403,"consideration","اعتبار",13],[1404,"count","يعدّ / عدد",13],[1405,"cream","كريم / قشدة",13],[1406,"crew","طاقم",13],[1407,"dead","ميت",13],[1408,"delivery","توصيل",13],[1409,"detail","تفصيل",13],[1410,"detailed","مفصّل",13],[1411,"device","جهاز",13],[1412,"difficulty","صعوبة",13],[1413,"doubt","شك",13],[1414,"drama","دراما",13],[1415,"election","انتخاب",13],[1416,"engage","يشارك / ينخرط",13],[1417,"engine","محرك",13],[1418,"enhance","يعزز / يحسّن",13],[1419,"examine","يفحص",13],[1420,"false","خاطئ / مزيف",13],[1421,"feed","يطعم / تغذية",13],[1422,"football","كرة القدم",13],[1423,"forever","إلى الأبد",13],[1424,"gold","ذهب",13],[1425,"guidance","إرشاد / توجيه",13],[1426,"hotel","فندق",13],[1427,"impress","يبهر / يؤثر",13],[1428,"install","يثبّت / ينصّب",13],[1429,"interview","مقابلة",13],[1430,"kid","طفل",13],[1431,"mark","علامة / درجة",13],[1432,"match","مباراة / يطابق",13],[1433,"mission","مهمة / بعثة",13],[1434,"nobody","لا أحد",13],[1435,"obvious","واضح / بديهي",13],[1436,"ourselves","أنفسنا",13],[1437,"owner","مالك",13],[1438,"pain","ألم",13],[1439,"participate","يشارك",13],[1440,"pleasure","سرور / متعة",13],[1441,"priority","أولوية",13],[1442,"protection","حماية",13],[1443,"repeat","يكرر",13],[1444,"round","دائري / جولة",13],[1445,"score","نتيجة / يسجل",13],[1446,"screw","برغي / مسمار",13],[1447,"seek","يسعى / يبحث عن",13],[1448,"sex","جنس",13],[1449,"sharp","حاد",13],[1450,"shop","متجر / يتسوق",13],[1451,"shower","دش / استحمام",13],[1452,"sing","يغني",13],[1453,"slide","ينزلق / شريحة",13],[1454,"strip","شريط / ينزع",13],[1455,"suggestion","اقتراح",13],[1456,"suit","بدلة / يناسب",13],[1457,"tension","توتر",13],[1458,"thick","سميك",13],[1459,"tone","نغمة / نبرة",13],[1460,"totally","تماماً",13],[1461,"twice","مرتين",13],[1462,"variation","تباين / اختلاف",13],[1463,"whereas","بينما",13],[1464,"window","نافذة / شباك",13],[1465,"wise","حكيم",13],[1466,"wish","أمنية / يتمنى",13],[1467,"agent","وكيل",13],[1468,"anxiety","قلق",13],[1469,"atmosphere","غلاف جوي / أجواء",13],[1470,"awareness","وعي",13],[1471,"band","فرقة / شريط",13],[1472,"bath","حمام / استحمام",13],[1473,"block","كتلة / يحظر",14],[1474,"bone","عظم",14],[1475,"bread","خبز",14],[1476,"calendar","تقويم",14],[1477,"candidate","مرشح",14],[1478,"cap","قبعة",14],[1479,"careful","حذر",14],[1480,"climate","مناخ",14],[1481,"coat","معطف",14],[1482,"collect","يجمع",14],[1483,"combine","يدمج",14],[1484,"command","أمر / قيادة",14],[1485,"comparison","مقارنة",14],[1486,"confusion","ارتباك",14],[1487,"construction","بناء / تشييد",14],[1488,"contest","مسابقة",14],[1489,"corner","زاوية / ركن",14],[1490,"court","محكمة / ملعب",14],[1491,"cup","كوب / فنجان",14],[1492,"dig","يحفر",14],[1493,"district","منطقة / حي",14],[1494,"divide","يقسّم",14],[1495,"door","باب",14],[1496,"east","شرق",14],[1497,"elevator","مصعد",14],[1498,"elsewhere","في مكان آخر",14],[1499,"emotion","عاطفة / شعور",14],[1500,"employee","موظف",14],[1501,"employer","صاحب العمل",14],[1502,"equivalent","مكافئ / معادل",14],[1503,"everywhere","في كل مكان",14],[1504,"except","ما عدا / باستثناء",14],[1505,"finger","إصبع",14],[1506,"garage","مرآب / كراج",14],[1507,"guarantee","ضمان / يضمن",14],[1508,"guest","ضيف",14],[1509,"hang","يعلّق",14],[1510,"height","ارتفاع / طول",14],[1511,"himself","نفسه",14],[1512,"hole","ثقب / حفرة",14],[1513,"hook","خطاف / صنارة",14],[1514,"hunt","يصطاد / مطاردة",14],[1515,"implement","ينفذ / يطبق",14],[1516,"initial","أولي / مبدئي",14],[1517,"intend","ينوي",14],[1518,"introduce","يقدم / يعرّف",14],[1519,"latter","الأخير",14],[1520,"layer","طبقة",14],[1521,"leadership","قيادة",14],[1522,"lecture","محاضرة",14],[1523,"lie","يكذب / يستلقي",14],[1524,"mall","مركز تجاري",14],[1525,"manager","مدير",14],[1526,"manner","طريقة / أسلوب",14],[1527,"march","يسير / مارس",14],[1528,"married","متزوج",14],[1529,"meeting","اجتماع",14],[1530,"mention","يذكر",14],[1531,"narrow","ضيق",14],[1532,"nearby","قريب / مجاور",14],[1533,"neither","لا هذا ولا ذاك",14],[1534,"nose","أنف",14],[1535,"obviously","بوضوح",14],[1536,"operation","عملية / تشغيل",14],[1537,"parking","موقف سيارات",14],[1538,"partner","شريك",14],[1539,"perfectly","تماماً",14],[1540,"physically","جسدياً",14],[1541,"profile","ملف شخصي",14],[1542,"proud","فخور",14],[1543,"recording","تسجيل",14],[1544,"relate","يربط / يتعلق",14],[1545,"respect","احترام / يحترم",14],[1546,"rice","أرز",14],[1547,"routine","روتين / نمط",14],[1548,"sample","عينة",14],[1549,"schedule","جدول زمني",14],[1550,"settle","يستقر / يسوّي",14],[1551,"smell","رائحة / يشم",14],[1552,"somehow","بطريقة ما",14],[1553,"spiritual","روحي",14],[1554,"survey","استطلاع / مسح",14],[1555,"swimming","سباحة",14],[1556,"telephone","هاتف",14],[1557,"tie","يربط / ربطة عنق",14],[1558,"tip","نصيحة / بقشيش / طرف",14],[1559,"transportation","نقل / مواصلات",14],[1560,"unhappy","غير سعيد / حزين",14],[1561,"wild","بري / جامح",14],[1562,"winter","شتاء",14],[1563,"absolutely","إطلاقاً / تماماً",14],[1564,"acceptable","مقبول",14],[1565,"adult","بالغ / راشد",14],[1566,"aggressive","عدواني",14],[1567,"airline","شركة طيران",14],[1568,"apart","منفصل / بعيداً",14],[1569,"assure","يؤكد / يطمئن",14],[1570,"attract","يجذب",14],[1571,"bag","حقيبة",14],[1572,"battle","معركة",14],[1573,"bed","سرير",14],[1574,"bill","فاتورة / مشروع قانون",14],[1575,"boring","ممل",14],[1576,"bother","يزعج",14],[1577,"brief","موجز / مختصر",14],[1578,"cake","كعكة",14],[1579,"charity","عمل خيري / صدقة",14],[1580,"code","رمز / شيفرة",14],[1581,"cousin","ابن عم / قريب",14],[1582,"crazy","مجنون",14],[1583,"curve","منحنى",14],[1584,"designer","مصمم",14],[1585,"dimension","بُعد / مقياس",14],[1586,"disaster","كارثة",15],[1587,"distinct","متميز / واضح",15],[1588,"distribute","يوزع",15],[1589,"dress","فستان / يرتدي",15],[1590,"ease","سهولة / يخفف",15],[1591,"eastern","شرقي",15],[1592,"editor","محرر",15],[1593,"efficiency","كفاءة",15],[1594,"emergency","طوارئ",15],[1595,"escape","يهرب / هروب",15],[1596,"evening","مساء",15],[1597,"excitement","إثارة / حماس",15],[1598,"expose","يكشف / يعرّض",15],[1599,"extension","تمديد / امتداد",15],[1600,"extent","مدى / نطاق",15],[1601,"farm","مزرعة",15],[1602,"fight","يقاتل / قتال",15],[1603,"gap","فجوة",15],[1604,"gather","يجمع / يجتمع",15],[1605,"grade","درجة / صف",15],[1606,"guitar","غيتار",15],[1607,"hate","يكره",15],[1608,"holiday","عطلة / إجازة",15],[1609,"homework","واجب منزلي",15],[1610,"horror","رعب",15],[1611,"horse","حصان",15],[1612,"host","مضيف / يستضيف",15],[1613,"husband","زوج",15],[1614,"leader","قائد",15],[1615,"loan","قرض / يقرض",15],[1616,"logical","منطقي",15],[1617,"mistake","خطأ",15],[1618,"mom","أمي",15],[1619,"mountain","جبل",15],[1620,"nail","مسمار / ظفر",15],[1621,"noise","ضوضاء",15],[1622,"none","لا شيء / لا أحد",15],[1623,"occasion","مناسبة",15],[1624,"outcome","نتيجة / محصلة",15],[1625,"overcome","يتغلب على",15],[1626,"owe","يدين لـ",15],[1627,"package","طرد / حزمة",15],[1628,"patient","صبور / مريض",15],[1629,"pause","توقف مؤقت",15],[1630,"permission","إذن / تصريح",15],[1631,"phrase","عبارة",15],[1632,"presentation","عرض تقديمي",15],[1633,"prior","سابق / قبل",15],[1634,"promotion","ترقية / ترويج",15],[1635,"proof","دليل / برهان",15],[1636,"race","سباق / عرق",15],[1637,"reasonable","معقول",15],[1638,"reflection","انعكاس / تأمل",15],[1639,"refrigerator","ثلاجة",15],[1640,"relief","ارتياح / إغاثة",15],[1641,"repair","يصلح / إصلاح",15],[1642,"resolution","قرار / دقة",15],[1643,"revenue","إيرادات / دخل",15],[1644,"rough","خشن / قاسٍ",15],[1645,"sad","حزين",15],[1646,"sand","رمل",15],[1647,"scratch","يخدش / خدش",15],[1648,"sentence","جملة / حكم",15],[1649,"session","جلسة",15],[1650,"shoulder","كتف",15],[1651,"sick","مريض",15],[1652,"singer","مغنٍ",15],[1653,"smoke","دخان / يدخن",15],[1654,"stomach","معدة",15],[1655,"strange","غريب",15],[1656,"strict","صارم / متشدد",15],[1657,"strike","يضرب / إضراب",15],[1658,"string","خيط / سلسلة",15],[1659,"succeed","ينجح",15],[1660,"successfully","بنجاح",15],[1661,"suddenly","فجأة",15],[1662,"suffer","يعاني",15],[1663,"surprised","مندهش / متفاجئ",15],[1664,"tennis","تنس",15],[1665,"throw","يرمي",15],[1666,"tourist","سائح",15],[1667,"towel","منشفة",15],[1668,"truly","حقاً",15],[1669,"vacation","عطلة",15],[1670,"virtually","تقريباً / افتراضياً",15],[1671,"west","غرب",15],[1672,"wheel","عجلة",15],[1673,"wine","نبيذ",15],[1674,"acquire","يكتسب / يستحوذ على",15],[1675,"adapt","يتكيف",15],[1676,"adjust","يعدّل / يضبط",15],[1677,"administrative","إداري",15],[1678,"altogether","كلياً / إجمالاً",15],[1679,"anyway","على أي حال",15],[1680,"argue","يجادل",15],[1681,"arise","ينشأ / يظهر",15],[1682,"arm","ذراع / سلاح",15],[1683,"aside","جانباً",15],[1684,"associate","شريك / يربط",15],[1685,"automatic","تلقائي",15],[1686,"automatically","تلقائياً",15],[1687,"basket","سلة",15],[1688,"bet","رهان / يراهن",15],[1689,"blow","ينفخ / ضربة",15],[1690,"bonus","مكافأة / علاوة",15],[1691,"border","حدود",15],[1692,"branch","فرع",15],[1693,"breast","صدر",15],[1694,"brother","أخ / شقيق",15],[1695,"buddy","رفيق / صديق",15],[1696,"bunch","حزمة / مجموعة",15],[1697,"cabinet","خزانة / مجلس وزراء",15],[1698,"childhood","طفولة",15],[1699,"chip","رقاقة / شريحة",16],[1700,"church","كنيسة",16],[1701,"civil","مدني",16],[1702,"clothes","ملابس",16],[1703,"coach","مدرب / حافلة",16],[1704,"coffee","قهوة",16],[1705,"confirm","يؤكد",16],[1706,"cross","يعبر / صليب",16],[1707,"deeply","بعمق / بشدة",16],[1708,"definitely","بالتأكيد",16],[1709,"deliberately","عمداً",16],[1710,"dinner","عشاء",16],[1711,"document","وثيقة / مستند",16],[1712,"draft","مسودة",16],[1713,"drawing","رسم",16],[1714,"dust","غبار / تراب",16],[1715,"employ","يوظف",16],[1716,"encouraging","مشجع",16],[1717,"expert","خبير",16],[1718,"external","خارجي",16],[1719,"floor","أرضية / طابق",16],[1720,"former","سابق",16],[1721,"god","إله / الله",16],[1722,"golf","غولف",16],[1723,"habit","عادة",16],[1724,"hair","شعر",16],[1725,"hardly","بالكاد",16],[1726,"hearing","سمع / جلسة استماع",16],[1727,"hurt","يؤذي / يجرح",16],[1728,"illegal","غير قانوني",16],[1729,"incorporate","يدمج",16],[1730,"initiative","مبادرة",16],[1731,"iron","حديد / مكواة",16],[1732,"judge","قاضٍ / يحكم",16],[1733,"judgment","حكم",16],[1734,"justify","يبرر",16],[1735,"knife","سكين",16],[1736,"lab","مختبر",16],[1737,"landscape","منظر طبيعي",16],[1738,"laugh","يضحك",16],[1739,"lay","يضع",16],[1740,"league","دوري / رابطة",16],[1741,"loud","عالٍ (للصوت)",16],[1742,"mail","بريد",16],[1743,"massive","ضخم / هائل",16],[1744,"measurement","قياس",16],[1745,"mess","فوضى",16],[1746,"mobile","متحرك / هاتف محمول",16],[1747,"mode","وضع / أسلوب",16],[1748,"mud","طين",16],[1749,"nasty","سيئ / مقرف",16],[1750,"native","أصلي / محلي",16],[1751,"opening","افتتاح / فتحة",16],[1752,"orange","برتقالي / برتقال",16],[1753,"ordinary","عادي",16],[1754,"organize","ينظم",16],[1755,"ought","ينبغي",16],[1756,"parent","والد / أحد الأبوين",16],[1757,"pattern","نمط / نموذج",16],[1758,"pin","دبوس",16],[1759,"poetry","شعر (أدب)",16],[1760,"police","شرطة",16],[1761,"pool","مسبح / حوض",16],[1762,"possess","يمتلك",16],[1763,"possibility","إمكانية / احتمال",16],[1764,"pound","رطل / جنيه",16],[1765,"procedure","إجراء",16],[1766,"queen","ملكة",16],[1767,"ratio","نسبة",16],[1768,"readily","بسهولة / عن طيب خاطر",16],[1769,"relation","علاقة",16],[1770,"relieve","يخفف / يريح",16],[1771,"request","طلب / يطلب",16],[1772,"respond","يستجيب / يرد",16],[1773,"restaurant","مطعم",16],[1774,"retain","يحتفظ بـ",16],[1775,"royal","ملكي",16],[1776,"salary","راتب",16],[1777,"satisfaction","رضا / إشباع",16],[1778,"sector","قطاع",16],[1779,"senior","كبير / أقدم",16],[1780,"shame","خجل / عار",16],[1781,"shelter","مأوى",16],[1782,"shoe","حذاء",16],[1783,"shut","يغلق",16],[1784,"signature","توقيع",16],[1785,"significance","أهمية / دلالة",16],[1786,"silver","فضة",16],[1787,"somebody","شخص ما",16],[1788,"song","أغنية",16],[1789,"southern","جنوبي",16],[1790,"split","ينقسم / يقسم",16],[1791,"strain","إجهاد / سلالة",16],[1792,"struggle","كفاح / يكافح",16],[1793,"super","ممتاز / خارق",16],[1794,"swim","يسبح",16],[1795,"tackle","يعالج / يتصدى لـ",16],[1796,"tank","خزان / دبابة",16],[1797,"terribly","بشدة / بشكل فظيع",16],[1798,"tight","ضيق / مشدود",16],[1799,"tooth","سن",16],[1800,"town","بلدة",16],[1801,"train","قطار / يتدرب",16],[1802,"trust","ثقة / يثق",16],[1803,"unfair","غير عادل",16],[1804,"unfortunately","لسوء الحظ",16],[1805,"upper","علوي",16],[1806,"vehicle","مركبة",16],[1807,"visible","مرئي",16],[1808,"volume","حجم / مستوى الصوت",16],[1809,"wash","يغسل",16],[1810,"waste","نفايات / يهدر",16],[1811,"wife","زوجة",16],[1812,"yellow","أصفر",17],[1813,"yours","لك / خاصتك",17],[1814,"accident","حادثة",17],[1815,"airport","مطار",17],[1816,"alive","على قيد الحياة",17],[1817,"angry","غاضب",17],[1818,"appointment","موعد",17],[1819,"arrival","وصول",17],[1820,"assist","يساعد",17],[1821,"assumption","افتراض",17],[1822,"bake","يخبز",17],[1823,"bar","قضيب / حانة / شريط",17],[1824,"baseball","بيسبول",17],[1825,"bell","جرس",17],[1826,"bike","دراجة",17],[1827,"blame","يلوم / لوم",17],[1828,"boy","ولد / صبي",17],[1829,"brick","طوب",17],[1830,"calculate","يحسب",17],[1831,"chair","كرسي",17],[1832,"chapter","فصل (في كتاب)",17],[1833,"closet","خزانة",17],[1834,"clue","دليل / مفتاح حل",17],[1835,"collar","ياقة / طوق",17],[1836,"comment","تعليق / يعلق",17],[1837,"committee","لجنة",17],[1838,"compete","يتنافس",17],[1839,"concerning","بخصوص",17],[1840,"conference","مؤتمر",17],[1841,"consult","يستشير",17],[1842,"conversation","محادثة",17],[1843,"convert","يحوّل",17],[1844,"crash","يصطدم / تحطم",17],[1845,"database","قاعدة بيانات",17],[1846,"deliver","يوصل / يسلم",17],[1847,"dependent","معتمد على",17],[1848,"desperate","يائس / متلهف",17],[1849,"devil","شيطان",17],[1850,"diet","حمية غذائية",17],[1851,"enthusiasm","حماس",17],[1852,"error","خطأ",17],[1853,"exciting","مثير",17],[1854,"explanation","تفسير / شرح",17],[1855,"extend","يمدد / يوسع",17],[1856,"farmer","مزارع",17],[1857,"fear","خوف / يخاف",17],[1858,"fold","يطوي",17],[1859,"forth","إلى الأمام",17],[1860,"friendly","ودود",17],[1861,"fuel","وقود",17],[1862,"funny","مضحك",17],[1863,"gate","بوابة",17],[1864,"girl","فتاة",17],[1865,"glove","قفاز",17],[1866,"grab","يمسك / ينتزع",17],[1867,"gross","إجمالي / مقزز",17],[1868,"hall","صالة / قاعة",17],[1869,"herself","نفسها",17],[1870,"hide","يخفي / يختبئ",17],[1871,"historian","مؤرخ",17],[1872,"hospital","مستشفى",17],[1873,"ill","مريض",17],[1874,"injury","إصابة",17],[1875,"instruction","تعليمات",17],[1876,"investigate","يحقق في",17],[1877,"jacket","سترة / جاكيت",17],[1878,"lucky","محظوظ",17],[1879,"lunch","غداء",17],[1880,"maintenance","صيانة",17],[1881,"manufacturer","مُصنّع",17],[1882,"meal","وجبة",17],[1883,"miss","يفتقد / يخطئ",17],[1884,"monitor","شاشة / يراقب",17],[1885,"mortgage","رهن عقاري",17],[1886,"negotiate","يتفاوض",17],[1887,"nurse","ممرضة",17],[1888,"pace","سرعة / خطوة",17],[1889,"panic","ذعر / هلع",17],[1890,"peak","قمة",17],[1891,"perception","إدراك / تصور",17],[1892,"permit","يسمح / تصريح",17],[1893,"pie","فطيرة",17],[1894,"plane","طائرة",17],[1895,"poem","قصيدة",17],[1896,"presence","حضور / وجود",17],[1897,"proposal","اقتراح / عرض",17],[1898,"provided","بشرط أن / قدم",17],[1899,"qualify","يتأهل",17],[1900,"quote","يقتبس / اقتباس",17],[1901,"realistic","واقعي",17],[1902,"reception","استقبال",17],[1903,"recover","يتعافى / يستعيد",17],[1904,"replacement","بديل / استبدال",17],[1905,"resolve","يحل / يعزم",17],[1906,"retire","يتقاعد",17],[1907,"revolution","ثورة",17],[1908,"reward","مكافأة",17],[1909,"rid","يتخلص من",17],[1910,"river","نهر",17],[1911,"roll","يلف / لفة",17],[1912,"row","صف / يجدّف",17],[1913,"sandwich","شطيرة",17],[1914,"shock","صدمة",17],[1915,"sink","حوض / يغرق",17],[1916,"slip","ينزلق",17],[1917,"son","ابن",17],[1918,"sorry","آسف",17],[1919,"spare","إضافي / احتياطي",17],[1920,"speech","خطاب / كلام",17],[1921,"spite","رغم / حقد",17],[1922,"spray","يرش / رذاذ",17],[1923,"surprise","مفاجأة",17],[1924,"suspect","مشتبه به / يشك",17],[1925,"sweet","حلو",18],[1926,"swing","يتأرجح / أرجوحة",18],[1927,"tea","شاي",18],[1928,"till","حتى",18],[1929,"transition","انتقال / تحول",18],[1930,"twist","يلوي / التواء",18],[1931,"ugly","قبيح",18],[1932,"unlikely","غير محتمل",18],[1933,"upstairs","الطابق العلوي",18],[1934,"usual","معتاد",18],[1935,"village","قرية",18],[1936,"warning","تحذير",18],[1937,"weekend","عطلة نهاية الأسبوع",18],[1938,"weigh","يزن",18],[1939,"welcome","أهلاً بك / يرحب",18],[1940,"winner","فائز",18],[1941,"worker","عامل",18],[1942,"writer","كاتب",18],[1943,"yard","فناء / ياردة",18],[1944,"abroad","في الخارج (خارج البلاد)",18],[1945,"alarm","إنذار / منبه",18],[1946,"anxious","قلق",18],[1947,"arrive","يصل",18],[1948,"assistance","مساعدة",18],[1949,"attach","يرفق / يربط",18],[1950,"behave","يتصرف",18],[1951,"bend","ينحني / يثني",18],[1952,"bicycle","دراجة",18],[1953,"bite","يعض / لقمة",18],[1954,"blind","أعمى",18],[1955,"bottle","زجاجة",18],[1956,"brave","شجاع",18],[1957,"breath","نَفَس",18],[1958,"briefly","باختصار",18],[1959,"buyer","مشترٍ",18],[1960,"cable","كابل / سلك",18],[1961,"calm","هادئ",18],[1962,"candle","شمعة",18],[1963,"celebrate","يحتفل",18],[1964,"chest","صدر / صندوق",18],[1965,"chocolate","شوكولاتة",18],[1966,"clerk","موظف / كاتب",18],[1967,"cloud","سحابة",18],[1968,"comprehensive","شامل",18],[1969,"concentrate","يركز",18],[1970,"concert","حفلة موسيقية",18],[1971,"conclusion","استنتاج / خاتمة",18],[1972,"contribution","مساهمة",18],[1973,"convince","يقنع",18],[1974,"cookie","بسكويت",18],[1975,"counter","منضدة / مضاد",18],[1976,"courage","شجاعة",18],[1977,"curious","فضولي",18],[1978,"dad","أب / بابا",18],[1979,"desk","مكتب",18],[1980,"dirty","متسخ / قذر",18],[1981,"disagree","يختلف في الرأي",18],[1982,"downtown","وسط المدينة",18],[1983,"drawer","درج",18],[1984,"establish","يؤسس / ينشئ",18],[1985,"establishment","مؤسسة",18],[1986,"estimate","يقدّر / تقدير",18],[1987,"examination","فحص / امتحان",18],[1988,"flower","زهرة",18],[1989,"garbage","قمامة",18],[1990,"grand","كبير / عظيم",18],[1991,"grandfather","جد",18],[1992,"grocery","بقالة",18],[1993,"harm","ضرر / يؤذي",18],[1994,"honest","صادق",18],[1995,"honey","عسل",18],[1996,"ignore","يتجاهل",18],[1997,"imply","يلمّح / يعني ضمنياً",18],[1998,"impression","انطباع",18],[1999,"impressive","مثير للإعجاب",18],[2000,"improvement","تحسين",18],[2001,"independence","استقلال",18],[2002,"informal","غير رسمي",18],[2003,"inner","داخلي",18],[2004,"insect","حشرة",18],[2005,"insist","يصرّ",18],[2006,"inspection","تفتيش / فحص",18],[2007,"inspector","مفتش",18],[2008,"king","ملك",18],[2009,"knee","ركبة",18],[2010,"ladder","سُلّم",18],[2011,"lawyer","محامٍ",18],[2012,"leather","جلد (مادة)",18],[2013,"load","حمولة / يحمّل",18],[2014,"loose","فضفاض / مرتخٍ",18],[2015,"male","ذكر",18],[2016,"menu","قائمة طعام",18],[2017,"mine","لي / منجم",18],[2018,"mirror","مرآة",18],[2019,"moreover","علاوة على ذلك",18],[2020,"neck","رقبة",18],[2021,"penalty","عقوبة / جزاء",18],[2022,"pension","معاش تقاعدي",18],[2023,"piano","بيانو",18],[2024,"plate","طبق / صفيحة",18],[2025,"pleasant","لطيف / سار",18],[2026,"pleased","مسرور",18],[2027,"potato","بطاطس",18],[2028,"profession","مهنة",18],[2029,"professor","أستاذ جامعي",18],[2030,"prompt","فوري / يحث",18],[2031,"proposed","مقترح",18],[2032,"purple","أرجواني / بنفسجي",18],[2033,"pursue","يطارد / يلاحق",18],[2034,"quantity","كمية",18],[2035,"quiet","هادئ",18],[2036,"reaction","رد فعل",18],[2037,"refuse","يرفض",18],[2038,"regret","ندم / يندم",19],[2039,"remaining","متبقٍ",19],[2040,"requirement","متطلب / شرط",19],[2041,"reveal","يكشف",19],[2042,"ruin","يدمّر / خراب",19],[2043,"rush","يندفع / استعجال",19],[2044,"salad","سلطة (طعام)",19],[2045,"sexual","جنسي",19],[2046,"shake","يهز / مخفوق",19],[2047,"shift","تحول / وردية",19],[2048,"shine","يلمع / يشرق",19],[2049,"ship","سفينة / يشحن",19],[2050,"sister","أخت",19],[2051,"skirt","تنورة",19],[2052,"slice","شريحة",19],[2053,"snow","ثلج",19],[2054,"specialist","أخصائي / متخصص",19],[2055,"specify","يحدد",19],[2056,"steal","يسرق",19],[2057,"stroke","سكتة دماغية / ضربة",19],[2058,"strongly","بقوة",19],[2059,"suck","يمتص / يمص",19],[2060,"sudden","مفاجئ",19],[2061,"supermarket","سوبر ماركت",19],[2062,"surround","يحيط بـ",19],[2063,"switch","مفتاح / يبدّل",19],[2064,"terrible","فظيع",19],[2065,"tired","متعب",19],[2066,"tongue","لسان",19],[2067,"trash","قمامة",19],[2068,"tune","لحن / يضبط",19],[2069,"unable","غير قادر",19],[2070,"warn","يحذر",19],[2071,"weak","ضعيف",19],[2072,"weakness","ضعف",19],[2073,"wedding","زفاف",19],[2074,"wooden","خشبي",19],[2075,"worried","قلق",19],[2076,"yeah","نعم (عامية)",19],[2077,"zone","منطقة",19],[2078,"accuse","يتهم",19],[2079,"admire","يُعجب بـ",19],[2080,"admit","يعترف",19],[2081,"adopt","يتبنى",19],[2082,"affair","شأن / علاقة",19],[2083,"ambition","طموح",19],[2084,"analyst","محلل",19],[2085,"anger","غضب",19],[2086,"announce","يعلن",19],[2087,"anybody","أي شخص",19],[2088,"apologize","يعتذر",19],[2089,"apple","تفاحة",19],[2090,"approve","يوافق / يستحسن",19],[2091,"asleep","نائم",19],[2092,"assignment","مهمة / واجب",19],[2093,"assistant","مساعد",19],[2094,"attend","يحضر",19],[2095,"award","جائزة",19],[2096,"bathroom","حمام",19],[2097,"bear","دب / يتحمل",19],[2098,"bedroom","غرفة نوم",19],[2099,"beer","جعة",19],[2100,"belong","ينتمي إلى",19],[2101,"bid","عرض سعر / يزايد",19],[2102,"birthday","عيد ميلاد",19],[2103,"bitter","مرّ (طعم)",19],[2104,"boot","حذاء طويل",19],[2105,"brilliant","رائع / لامع",19],[2106,"bug","حشرة / خلل",19],[2107,"camp","مخيم / معسكر",19],[2108,"candy","حلوى",19],[2109,"carpet","سجادة",19],[2110,"cat","قطة",19],[2111,"celebration","احتفال",19],[2112,"champion","بطل",19],[2113,"championship","بطولة",19],[2114,"channel","قناة",19],[2115,"cheek","خد",19],[2116,"client","عميل / زبون",19],[2117,"clock","ساعة حائط",19],[2118,"comfort","راحة",19],[2119,"commit","يرتكب / يلتزم",19],[2120,"confident","واثق",19],[2121,"conscious","واعٍ",19],[2122,"consequence","نتيجة / عاقبة",19],[2123,"cow","بقرة",19],[2124,"crack","شق / يكسر",19],[2125,"criticize","ينتقد",19],[2126,"dare","يجرؤ",19],[2127,"dear","عزيز",19],[2128,"decent","لائق / محترم",19],[2129,"delay","تأخير / يؤخر",19],[2130,"departure","مغادرة",19],[2131,"deserve","يستحق",19],[2132,"destroy","يدمّر",19],[2133,"diamond","ألماس",19],[2134,"dirt","تراب / وسخ",19],[2135,"disappointed","خائب الأمل",19],[2136,"drunk","ثمل / سكران",19],[2137,"ear","أذن",19],[2138,"embarrassed","مُحرَج",19],[2139,"empty","فارغ",19],[2140,"engineer","مهندس",19],[2141,"entrance","مدخل",19],[2142,"fault","خطأ / عيب",19],[2143,"female","أنثى",19],[2144,"fortune","حظ / ثروة",19],[2145,"friendship","صداقة",19],[2146,"funeral","جنازة",19],[2147,"gene","جين وراثي",19],[2148,"girlfriend","صديقة",19],[2149,"grass","عشب",19],[2150,"guilty","مذنب",19],[2151,"guy","شاب / رجل",20],[2152,"hat","قبعة",20],[2153,"hell","جحيم",20],[2154,"hesitate","يتردد",20],[2155,"highlight","يسلط الضوء / أبرز",20],[2156,"honestly","بصراحة",20],[2157,"hurry","يسرع / عجلة",20],[2158,"illustrate","يوضح",20],[2159,"incident","حادثة / واقعة",20],[2160,"indication","دلالة / مؤشر",20],[2161,"inevitable","حتمي",20],[2162,"inform","يُعلم / يخبر",20],[2163,"intention","نية",20],[2164,"invite","يدعو",20],[2165,"island","جزيرة",20],[2166,"joke","نكتة",20],[2167,"jury","هيئة محلفين",20],[2168,"kiss","قبلة / يقبّل",20],[2169,"lady","سيدة",20],[2170,"leg","ساق",20],[2171,"lip","شفة",20],[2172,"lonely","وحيد",20],[2173,"mad","مجنون / غاضب",20],[2174,"manufacturing","تصنيع",20],[2175,"marry","يتزوج",20],[2176,"mate","رفيق / زميل",20],[2177,"midnight","منتصف الليل",20],[2178,"motor","محرك",20],[2179,"neat","مرتب / أنيق",20],[2180,"negotiation","تفاوض",20],[2181,"nerve","عصب",20],[2182,"nervous","متوتر",20],[2183,"nowhere","لا مكان",20],[2184,"obligation","التزام",20],[2185,"odd","غريب / فردي",20],[2186,"ok","حسناً / موافق",20],[2187,"passage","ممر",20],[2188,"passenger","راكب / مسافر",20],[2189,"pen","قلم",20],[2190,"persuade","يقنع",20],[2191,"pizza","بيتزا",20],[2192,"platform","منصة / رصيف",20],[2193,"poet","شاعر",20],[2194,"pollution","تلوث",20],[2195,"pop","فرقعة / موسيقى البوب",20],[2196,"pour","يصب / يسكب",20],[2197,"pray","يصلي / يدعو",20],[2198,"pretend","يتظاهر",20],[2199,"previously","سابقاً",20],[2200,"pride","فخر",20],[2201,"priest","كاهن",20],[2202,"prize","جائزة",20],[2203,"promise","وعد / يعد",20],[2204,"propose","يقترح / يتقدم للزواج",20],[2205,"punch","لكمة / يلكم",20],[2206,"quit","يستقيل / يترك",20],[2207,"recognition","تقدير / اعتراف",20],[2208,"remarkable","لافت للنظر",20],[2209,"remind","يذكّر",20],[2210,"reply","يرد / رد",20],[2211,"representative","ممثل / مندوب",20],[2212,"reputation","سمعة",20],[2213,"resident","مقيم",20],[2214,"resist","يقاوم",20],[2215,"resort","منتجع / يلجأ إلى",20],[2216,"ring","خاتم / يرن",20],[2217,"rip","يمزق",20],[2218,"roof","سقف",20],[2219,"rope","حبل",20],[2220,"rub","يفرك",20],[2221,"sail","يبحر / شراع",20],[2222,"scheme","مخطط / خطة",20],[2223,"script","نص / سيناريو",20],[2224,"shall","سوف / ينبغي",20],[2225,"shirt","قميص",20],[2226,"silly","سخيف",20],[2227,"sir","سيدي",20],[2228,"slight","طفيف",20],[2229,"smart","ذكي / أنيق",20],[2230,"smile","ابتسامة / يبتسم",20],[2231,"sock","جورب",20],[2232,"speaker","متحدث / مكبر صوت",20],[2233,"spell","يتهجى",20],[2234,"station","محطة",20],[2235,"stranger","غريب",20],[2236,"stretch","يمدد / يتمدد",20],[2237,"stupid","غبي",20],[2238,"submit","يقدّم / يرسل",20],[2239,"substantial","كبير / جوهري",20],[2240,"suppose","يفترض",20],[2241,"surgery","جراحة",20],[2242,"suspicious","مثير للشك",20],[2243,"sympathy","تعاطف",20],[2244,"tale","حكاية",20],[2245,"tall","طويل",20],[2246,"tear","دمعة / يمزق",20],[2247,"temporary","مؤقت",20],[2248,"throat","حلق / حنجرة",20],[2249,"tiny","ضئيل / صغير جداً",20],[2250,"toe","إصبع قدم",20],[2251,"tomorrow","غداً",20],[2252,"tower","برج",20],[2253,"trainer","مدرب",20],[2254,"translate","يترجم",20],[2255,"truck","شاحنة",20],[2256,"uncle","عم / خال",20],[2257,"wake","يستيقظ",20],[2258,"weekly","أسبوعياً",20],[2259,"whoever","أيّاً كان / مَن",20],[2260,"witness","شاهد / يشهد",20],[2261,"wrap","يلف / يغلّف",20],[2262,"yesterday","أمس",20],[2263,"youth","شباب",20]];
+// Format: [id, en, ar, unit]
+const VOCAB = VOCAB_RAW.map(r => ({ id: r[0], en: r[1], ar: r[2], unit: r[3] }));
+const VOCAB_MAP = new Map(VOCAB.map(v => [v.id, v]));
+
+const STORAGE_KEY = 'vocab_master_state_v1';
+let memFallback = {};
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return memFallback.data || { progress: {}, xp: 0, dailyCount: 0, dailyDate: '' };
+}
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    memFallback.data = state;
+  }
+}
+
+let state = loadState();
+const todayStr = new Date().toISOString().slice(0, 10);
+if (state.dailyDate !== todayStr) {
+  state.dailyDate = todayStr;
+  state.dailyCount = 0;
+  saveState();
+}
+
+function getWordStatus(id) {
+  const p = state.progress[id];
+  if (!p) return 'new';
+  if (p.weak) return 'weak';
+  if (p.streak >= 2) return 'mastered';
+  return 'learning';
+}
+
+function markWordResult(id, isCorrect) {
+  if (!state.progress[id]) state.progress[id] = { streak: 0, weak: false };
+  const p = state.progress[id];
+  if (isCorrect) {
+    p.streak = (p.streak || 0) + 1;
+    if (p.streak >= 2) p.weak = false;
+    state.xp += 10;
+    state.dailyCount += 1;
+  } else {
+    p.streak = 0;
+    p.weak = true;
+  }
+  saveState();
+  updateStatsUI();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toastMsg');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function speakWord(text) {
+  try {
+    if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+      window.AndroidTTS.speak(text);
+      return;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    } else {
+      showToast('النطق الصوتي غير مدعوم في هذا المتصفح');
+    }
+  } catch (e) {
+    showToast('تعذر تشغيل النطق الصوتي');
+  }
+}
+
+// Navigation
+function switchTab(tab) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('view-' + tab).classList.add('active');
+  document.querySelector(`.nav-item[data-tab="${tab}"]`).classList.add('active');
+  if (tab === 'home') updateStatsUI();
+  if (tab === 'cards') renderFlashcard();
+  if (tab === 'dict') renderDictionary();
+}
+document.querySelectorAll('.nav-item').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// Populate Unit Selectors
+function populateUnitSelect(sel, includeAll = true) {
+  sel.innerHTML = '';
+  if (includeAll) {
+    const opt = document.createElement('option');
+    opt.value = 'all';
+    opt.textContent = 'كل الكلمات (1 – 2,263)';
+    sel.appendChild(opt);
+  }
+  for (let u = 1; u <= 20; u++) {
+    const unitWords = VOCAB.filter(v => v.unit === u);
+    const first = unitWords[0]?.id || 0;
+    const last = unitWords[unitWords.length - 1]?.id || 0;
+    const opt = document.createElement('option');
+    opt.value = String(u);
+    opt.textContent = `الوحدة ${u} (كلمات ${first}–${last})`;
+    sel.appendChild(opt);
+  }
+}
+populateUnitSelect(document.getElementById('homeUnitSelect'));
+populateUnitSelect(document.getElementById('fcUnitSelect'));
+populateUnitSelect(document.getElementById('dictUnitSelect'));
+
+// Quick Units on Home
+const quickUnitsEl = document.getElementById('quickUnits');
+for (let u = 1; u <= 20; u++) {
+  const c = document.createElement('button');
+  c.type = 'button';
+  c.className = 'chip';
+  c.textContent = `وحدة ${u}`;
+  c.addEventListener('click', () => {
+    document.getElementById('fcUnitSelect').value = String(u);
+    loadFlashcardDeck();
+    switchTab('cards');
+  });
+  quickUnitsEl.appendChild(c);
+}
+
+function updateStatsUI() {
+  let mastered = 0, weak = 0;
+  for (const v of VOCAB) {
+    const st = getWordStatus(v.id);
+    if (st === 'mastered') mastered++;
+    if (st === 'weak') weak++;
+  }
+  document.getElementById('statMastered').textContent = mastered;
+  document.getElementById('statWeak').textContent = weak;
+  document.getElementById('statXP').textContent = state.xp || 0;
+  const pct = Math.round((mastered / VOCAB.length) * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('totalProgressBar').style.width = pct + '%';
+  document.getElementById('dailyGoalText').textContent = `هدف اليوم: ${state.dailyCount || 0} / 20 كلمة`;
+  document.getElementById('btnStartWeakQuiz').textContent = `مراجعة الأخطاء (${weak})`;
+}
+
+// Mode selection
+let selectedMode = 'en2ar';
+document.querySelectorAll('#homeModeGrid .mode-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('#homeModeGrid .mode-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    selectedMode = card.dataset.mode;
+  });
+});
+
+// Quiz Engine
+let quizState = null;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(pool, mode, count) {
+  if (!pool.length) {
+    showToast('لا توجد كلمات في هذا القسم حالياً');
+    return;
+  }
+  const questions = shuffle(pool).slice(0, Math.min(count, pool.length));
+  quizState = {
+    mode,
+    questions,
+    index: 0,
+    score: 0,
+    answered: false,
+    mistakes: [],
+    lastPool: pool,
+    lastCount: count
+  };
+  document.getElementById('quizSetupNotice').style.display = 'none';
+  document.getElementById('quizResultBox').style.display = 'none';
+  document.getElementById('quizActiveBox').style.display = 'block';
+  switchTab('quiz');
+  renderQuizQuestion();
+}
+
+document.getElementById('btnStartQuiz').addEventListener('click', () => {
+  const unitVal = document.getElementById('homeUnitSelect').value;
+  const count = parseInt(document.getElementById('quizCountSelect').value, 10) || 20;
+  const pool = unitVal === 'all' ? VOCAB : VOCAB.filter(v => v.unit === Number(unitVal));
+  startQuiz(pool, selectedMode, count);
+});
+
+document.getElementById('btnStartWeakQuiz').addEventListener('click', () => {
+  const weakPool = VOCAB.filter(v => getWordStatus(v.id) === 'weak');
+  if (!weakPool.length) {
+    showToast('ممتاز! لا توجد كلمات صعبة مسجلة للمراجعة حتى الآن');
+    return;
+  }
+  startQuiz(weakPool, selectedMode, Math.min(20, weakPool.length));
+});
+
+document.getElementById('btnGoHomeFromQuiz').addEventListener('click', () => switchTab('home'));
+document.getElementById('btnBackHomeRes').addEventListener('click', () => switchTab('home'));
+
+function renderQuizQuestion() {
+  if (!quizState) {
+    document.getElementById('quizActiveBox').style.display = 'none';
+    document.getElementById('quizSetupNotice').style.display = 'block';
+    return;
+  }
+  const q = quizState.questions[quizState.index];
+  quizState.answered = false;
+
+  document.getElementById('qCounter').textContent = `سؤال ${quizState.index + 1} / ${quizState.questions.length}`;
+  document.getElementById('qScore').textContent = `النتيجة: ${quizState.score}`;
+  const pct = Math.round(((quizState.index) / quizState.questions.length) * 100);
+  document.getElementById('qProgressBar').style.width = pct + '%';
+  document.getElementById('qUnitBadge').textContent = `وحدة ${q.unit} • رقم #${q.id}`;
+
+  const promptEl = document.getElementById('qPrompt');
+  const subEl = document.getElementById('qSubHint');
+  const speakBtn = document.getElementById('btnSpeakQuestion');
+  const optsEl = document.getElementById('qOptions');
+  const spellEl = document.getElementById('qSpellArea');
+  const fbEl = document.getElementById('qFeedback');
+  const nextBtn = document.getElementById('btnNextQuestion');
+
+  fbEl.className = 'feedback-banner';
+  fbEl.textContent = '';
+  nextBtn.style.display = 'none';
+  optsEl.innerHTML = '';
+
+  const mode = quizState.mode;
+  if (mode === 'en2ar') {
+    promptEl.textContent = q.en;
+    promptEl.className = 'q-word ltr';
+    subEl.textContent = 'اختر المعنى العربي الصحيح';
+    speakBtn.style.display = 'inline-flex';
+    optsEl.style.display = 'flex';
+    spellEl.style.display = 'none';
+    renderOptions(q, 'ar');
+  } else if (mode === 'ar2en') {
+    promptEl.textContent = q.ar;
+    promptEl.className = 'q-word';
+    subEl.textContent = 'اختر الكلمة الإنجليزية الصحيحة';
+    speakBtn.style.display = 'none';
+    optsEl.style.display = 'flex';
+    spellEl.style.display = 'none';
+    renderOptions(q, 'en');
+  } else if (mode === 'listen') {
+    promptEl.textContent = '🔊 استمع واختر المعنى';
+    promptEl.className = 'q-word';
+    subEl.textContent = 'اضغط على زر النطق ثم اختر الترجمة الصحيحة';
+    speakBtn.style.display = 'inline-flex';
+    optsEl.style.display = 'flex';
+    spellEl.style.display = 'none';
+    renderOptions(q, 'ar');
+    speakWord(q.en);
+  } else if (mode === 'spell') {
+    promptEl.textContent = q.ar;
+    promptEl.className = 'q-word';
+    subEl.textContent = `اكتب الكلمة الإنجليزية (${q.en.length} حروف)`;
+    speakBtn.style.display = 'inline-flex';
+    optsEl.style.display = 'none';
+    spellEl.style.display = 'block';
+    const inp = document.getElementById('spellInput');
+    inp.value = '';
+    inp.disabled = false;
+    setTimeout(() => inp.focus(), 50);
+  }
+}
+
+function renderOptions(q, field) {
+  const optsEl = document.getElementById('qOptions');
+  const distractors = [];
+  const used = new Set([q[field]]);
+  let tries = 0;
+  while (distractors.length < 3 && tries < 200) {
+    tries++;
+    const cand = VOCAB[Math.floor(Math.random() * VOCAB.length)];
+    if (!used.has(cand[field])) {
+      used.add(cand[field]);
+      distractors.push(cand);
+    }
+  }
+  const choices = shuffle([q, ...distractors]);
+  choices.forEach(ch => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt-btn' + (field === 'en' ? ' ltr' : '');
+    b.textContent = ch[field];
+    b.addEventListener('click', () => handleOptionPick(b, ch.id === q.id, q));
+    optsEl.appendChild(b);
+  });
+}
+
+function handleOptionPick(btn, isCorrect, q) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const allBtns = document.querySelectorAll('#qOptions .opt-btn');
+  allBtns.forEach(b => {
+    b.disabled = true;
+    const targetVal = quizState.mode === 'ar2en' ? q.en : q.ar;
+    if (b.textContent === targetVal) b.classList.add('correct');
+  });
+  if (!isCorrect) btn.classList.add('wrong');
+  finishQuestionStep(isCorrect, q);
+}
+
+function finishQuestionStep(isCorrect, q) {
+  const fbEl = document.getElementById('qFeedback');
+  markWordResult(q.id, isCorrect);
+  if (isCorrect) {
+    quizState.score++;
+    fbEl.className = 'feedback-banner show ok';
+    fbEl.textContent = `إجابة صحيحة! ${q.en} = ${q.ar} (+10 XP)`;
+  } else {
+    quizState.mistakes.push(q);
+    fbEl.className = 'feedback-banner show bad';
+    fbEl.textContent = `إجابة خاطئة. الصحيح: ${q.en} = ${q.ar} (أضيفت لقائمة المراجعة)`;
+  }
+  document.getElementById('qScore').textContent = `النتيجة: ${quizState.score}`;
+  const nextBtn = document.getElementById('btnNextQuestion');
+  nextBtn.style.display = 'block';
+  nextBtn.textContent = quizState.index + 1 >= quizState.questions.length ? 'عرض النتيجة النهائية' : 'السؤال التالي ←';
+}
+
+document.getElementById('btnSpeakQuestion').addEventListener('click', () => {
+  if (quizState) speakWord(quizState.questions[quizState.index].en);
+});
+
+document.getElementById('btnCheckSpell').addEventListener('click', () => {
+  if (!quizState || quizState.answered) return;
+  const q = quizState.questions[quizState.index];
+  const inp = document.getElementById('spellInput');
+  const val = inp.value.trim().toLowerCase();
+  if (!val) { showToast('اكتب الكلمة أولاً'); return; }
+  quizState.answered = true;
+  inp.disabled = true;
+  finishQuestionStep(val === q.en.toLowerCase(), q);
+});
+
+document.getElementById('spellInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('btnCheckSpell').click();
+});
+
+document.getElementById('btnHintSpell').addEventListener('click', () => {
+  if (!quizState || quizState.answered) return;
+  const q = quizState.questions[quizState.index];
+  const inp = document.getElementById('spellInput');
+  inp.value = q.en.slice(0, Math.min(2, q.en.length));
+  inp.focus();
+});
+
+document.getElementById('btnNextQuestion').addEventListener('click', () => {
+  if (!quizState) return;
+  if (quizState.index + 1 < quizState.questions.length) {
+    quizState.index++;
+    renderQuizQuestion();
+  } else {
+    showQuizResults();
+  }
+});
+
+function showQuizResults() {
+  document.getElementById('quizActiveBox').style.display = 'none';
+  document.getElementById('quizResultBox').style.display = 'block';
+  const total = quizState.questions.length;
+  const pct = total ? Math.round((quizState.score / total) * 100) : 0;
+  document.getElementById('resEmoji').textContent = pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪';
+  document.getElementById('resTitle').textContent = pct >= 80 ? 'ممتاز جداً!' : pct >= 50 ? 'مستوى جيد!' : 'تحتاج لمزيد من التدريب';
+  document.getElementById('resSummary').textContent = `أجبت بشكل صحيح على ${quizState.score} من ${total} (${pct}%)`;
+
+  const mList = document.getElementById('resMistakesList');
+  mList.innerHTML = '';
+  const retryBtn = document.getElementById('btnRetryMistakes');
+  if (quizState.mistakes.length) {
+    retryBtn.style.display = 'block';
+    const h = document.createElement('div');
+    h.style.cssText = 'font-size:13px;font-weight:700;margin-bottom:6px;color:var(--danger);';
+    h.textContent = `الكلمات التي أخطأت فيها (${quizState.mistakes.length}):`;
+    mList.appendChild(h);
+    quizState.mistakes.forEach(m => {
+      const row = document.createElement('div');
+      row.className = 'word-row';
+      row.innerHTML = `<span class="w-en ltr">${m.en}</span><span class="w-ar">${m.ar}</span>`;
+      mList.appendChild(row);
+    });
+  } else {
+    retryBtn.style.display = 'none';
+  }
+}
+
+document.getElementById('btnRetryMistakes').addEventListener('click', () => {
+  if (quizState && quizState.mistakes.length) {
+    startQuiz(quizState.mistakes, quizState.mode, quizState.mistakes.length);
+  }
+});
+document.getElementById('btnNewQuizSame').addEventListener('click', () => {
+  if (quizState) startQuiz(quizState.lastPool, quizState.mode, quizState.lastCount);
+});
+
+// Flashcards
+let fcDeck = VOCAB.slice();
+let fcIdx = 0;
+let fcFlipped = false;
+
+function loadFlashcardDeck() {
+  const u = document.getElementById('fcUnitSelect').value;
+  const f = document.getElementById('fcFilterSelect').value;
+  let list = u === 'all' ? VOCAB.slice() : VOCAB.filter(v => v.unit === Number(u));
+  if (f === 'unmastered') list = list.filter(v => getWordStatus(v.id) !== 'mastered');
+  if (f === 'weak') list = list.filter(v => getWordStatus(v.id) === 'weak');
+  fcDeck = list;
+  fcIdx = 0;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  const box = document.getElementById('flashcardBox');
+  if (!fcDeck.length) {
+    document.getElementById('fcCounter').textContent = '0 / 0';
+    document.getElementById('fcFront').textContent = 'لا توجد بطاقات مطابقة';
+    document.getElementById('fcBack').style.display = 'none';
+    document.getElementById('fcUnitTag').textContent = '-';
+    return;
+  }
+  if (fcIdx >= fcDeck.length) fcIdx = 0;
+  if (fcIdx < 0) fcIdx = fcDeck.length - 1;
+  const w = fcDeck[fcIdx];
+  document.getElementById('fcCounter').textContent = `بطاقة ${fcIdx + 1} / ${fcDeck.length}`;
+  document.getElementById('fcUnitTag').textContent = `وحدة ${w.unit} • رقم #${w.id}`;
+  document.getElementById('fcFront').textContent = w.en;
+  document.getElementById('fcBack').textContent = w.ar;
+  document.getElementById('fcBack').style.display = fcFlipped ? 'block' : 'none';
+  document.getElementById('fcHintText').textContent = fcFlipped ? 'اضغط لإخفاء المعنى' : 'اضغط على البطاقة لإظهار المعنى';
+  box.classList.toggle('flipped', fcFlipped);
+
+  const st = getWordStatus(w.id);
+  const tag = document.getElementById('fcStatusTag');
+  tag.className = 'status-dot ' + (st === 'mastered' ? 'st-mastered' : st === 'weak' ? 'st-weak' : 'st-new');
+  tag.textContent = st === 'mastered' ? 'متقنة ✅' : st === 'weak' ? 'تحتاج مراجعة' : 'جديدة';
+}
+
+document.getElementById('flashcardBox').addEventListener('click', (e) => {
+  if (e.target.closest('#btnSpeakCard')) return;
+  fcFlipped = !fcFlipped;
+  renderFlashcard();
+});
+document.getElementById('btnSpeakCard').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (fcDeck[fcIdx]) speakWord(fcDeck[fcIdx].en);
+});
+document.getElementById('btnCardKnown').addEventListener('click', () => {
+  if (!fcDeck[fcIdx]) return;
+  markWordResult(fcDeck[fcIdx].id, true);
+  fcFlipped = false;
+  fcIdx++;
+  renderFlashcard();
+});
+document.getElementById('btnCardHard').addEventListener('click', () => {
+  if (!fcDeck[fcIdx]) return;
+  markWordResult(fcDeck[fcIdx].id, false);
+  fcFlipped = false;
+  fcIdx++;
+  renderFlashcard();
+});
+document.getElementById('btnNextCard').addEventListener('click', () => { fcFlipped = false; fcIdx++; renderFlashcard(); });
+document.getElementById('btnPrevCard').addEventListener('click', () => { fcFlipped = false; fcIdx--; renderFlashcard(); });
+document.getElementById('btnShuffleCards').addEventListener('click', () => {
+  fcDeck = shuffle(fcDeck);
+  fcIdx = 0; fcFlipped = false;
+  renderFlashcard();
+  showToast('تم خلط البطاقات');
+});
+document.getElementById('fcUnitSelect').addEventListener('change', loadFlashcardDeck);
+document.getElementById('fcFilterSelect').addEventListener('change', loadFlashcardDeck);
+
+// Dictionary
+let dictLimit = 60;
+function renderDictionary() {
+  const q = document.getElementById('dictSearch').value.trim().toLowerCase();
+  const u = document.getElementById('dictUnitSelect').value;
+  const stFilter = document.getElementById('dictStatusSelect').value;
+
+  const filtered = VOCAB.filter(v => {
+    if (u !== 'all' && v.unit !== Number(u)) return false;
+    if (stFilter !== 'all') {
+      const st = getWordStatus(v.id);
+      if (stFilter === 'new' && st !== 'new' && st !== 'learning') return false;
+      if (stFilter !== 'new' && st !== stFilter) return false;
+    }
+    if (q) {
+      return v.en.toLowerCase().includes(q) || v.ar.includes(q) || String(v.id) === q;
+    }
+    return true;
+  });
+
+  const shown = filtered.slice(0, dictLimit);
+  document.getElementById('dictCountInfo').textContent = `عرض ${shown.length} من أصل ${filtered.length} كلمة`;
+
+  const listEl = document.getElementById('dictList');
+  listEl.innerHTML = '';
+  if (!shown.length) {
+    listEl.innerHTML = '<div style="padding:18px;text-align:center;color:var(--muted);font-size:13px;">لا توجد نتائج مطابقة</div>';
+  } else {
+    shown.forEach(v => {
+      const st = getWordStatus(v.id);
+      const row = document.createElement('div');
+      row.className = 'word-row';
+      row.innerHTML = `
+        <span class="w-num">#${v.id}</span>
+        <div style="flex:1;min-width:0;">
+          <div class="w-en ltr">${v.en}</div>
+          <div class="w-ar">${v.ar}</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm speak-dict-btn" data-word="${v.en}" aria-label="نطق">🔊</button>
+        <span class="status-dot ${st === 'mastered' ? 'st-mastered' : st === 'weak' ? 'st-weak' : 'st-new'}">${st === 'mastered' ? 'متقنة' : st === 'weak' ? 'صعبة' : 'جديدة'}</span>
+      `;
+      listEl.appendChild(row);
+    });
+  }
+  document.getElementById('btnLoadMoreDict').style.display = filtered.length > dictLimit ? 'block' : 'none';
+}
+
+document.getElementById('dictList').addEventListener('click', (e) => {
+  const b = e.target.closest('.speak-dict-btn');
+  if (b) speakWord(b.dataset.word);
+});
+document.getElementById('dictSearch').addEventListener('input', () => { dictLimit = 60; renderDictionary(); });
+document.getElementById('dictUnitSelect').addEventListener('change', () => { dictLimit = 60; renderDictionary(); });
+document.getElementById('dictStatusSelect').addEventListener('change', () => { dictLimit = 60; renderDictionary(); });
+document.getElementById('btnLoadMoreDict').addEventListener('click', () => { dictLimit += 60; renderDictionary(); });
+
+// Modal controls
+const modal = document.getElementById('installModal');
+document.getElementById('btnInstallHelp').addEventListener('click', () => modal.classList.add('open'));
+document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+document.getElementById('btnResetProgress').addEventListener('click', () => {
+  state = { progress: {}, xp: 0, dailyCount: 0, dailyDate: todayStr };
+  saveState();
+  updateStatsUI();
+  modal.classList.remove('open');
+  showToast('تمت إعادة ضبط التقدم');
+});
+
+// Init
+updateStatsUI();
+renderQuizQuestion();
+</script>
+</body>
+</html>
